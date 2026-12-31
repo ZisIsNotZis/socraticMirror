@@ -1,0 +1,347 @@
+{
+  "date": "2026-11-13",
+  "scope": "12个现代大模型代表回合 + 1个跨域结构fixture；不声称覆盖全部知识图。",
+  "files": {
+    "episodes.json": "5186735d441976ed28cbd15506267ec7b1498031be67ad8def52af40528e06c1",
+    "episodes_other_domain.json": "9c25dbb1a9dcd47c1b7e94680e7be562bfcc39265bafbb2edba197c2c762a1d0"
+  },
+  "counts": {
+    "modern_llm": 12,
+    "other_domain": 1,
+    "modern_concepts": 21,
+    "active_episodes": 11
+  },
+  "structural_checks": [
+    {
+      "file": "data/episodes.json",
+      "id": "attention_padding",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "flash_exact",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "kv_budget",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "rag_trace",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "sft_preference",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "eval_overlap",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "pending_payment",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "page_instruction",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "tiny_text",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "clip_boxes",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "quant_subgroup",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes.json",
+      "id": "dit_resolution",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    },
+    {
+      "file": "data/episodes_other_domain.json",
+      "id": "coffee_changes",
+      "result": "pass",
+      "checks": [
+        "referenced_concepts_exist",
+        "1_to_3_targets",
+        "supported_format",
+        "short_opening",
+        "nonempty_resolution_strings",
+        "rubric_targets_only",
+        "observation_ids_unique",
+        "hint_marks_reveal"
+      ]
+    }
+  ],
+  "author_semantic_review": [
+    {
+      "id": "attention_padding",
+      "status": "reviewed_by_author",
+      "evidence": "用户可先查代码或对照；接受softmax前排除或正确重归一化。移除了未被实际问到的causal_mask节点。"
+    },
+    {
+      "id": "flash_exact",
+      "status": "reviewed_by_author",
+      "evidence": "比较命题直接明确；范围限定为稠密算法，允许不使用内核术语。"
+    },
+    {
+      "id": "kv_budget",
+      "status": "reviewed_by_author",
+      "evidence": "只述乘法因素；代算包含完整公式时标reveals，防止复述变独立证据。"
+    },
+    {
+      "id": "rag_trace",
+      "status": "reviewed_by_author",
+      "evidence": "允许任意合理查看顺序；看完链路才定位，未知试验不编结果。"
+    },
+    {
+      "id": "sft_preference",
+      "status": "reviewed_by_author",
+      "evidence": "只比较监督信号，不索要训练全流程或公式；偏好胜者不当完美真值。"
+    },
+    {
+      "id": "eval_overlap",
+      "status": "reviewed_by_author",
+      "evidence": "接受收窄结论、隔离测试等不同方案，不把污染等同全是背诵。"
+    },
+    {
+      "id": "pending_payment",
+      "status": "reviewed_by_author",
+      "evidence": "允许查询/等待/转交；不预设查询之后终态，不能逼猜未给事实。"
+    },
+    {
+      "id": "page_instruction",
+      "status": "reviewed_by_author",
+      "evidence": "原授权与网页来源公开，不靠隐藏权限条款扣分。"
+    },
+    {
+      "id": "tiny_text",
+      "status": "reviewed_by_author",
+      "evidence": "裁剪与缩放可自由查；代算只给观测换算，不要求用户心算。"
+    },
+    {
+      "id": "clip_boxes",
+      "status": "reviewed_by_author",
+      "evidence": "明确接口边界；接受区域候选、监督定位或要求补接口等路线。"
+    },
+    {
+      "id": "quant_subgroup",
+      "status": "reviewed_by_author",
+      "evidence": "允许依据目标作不同上线取舍，不把校准缺失写成唯一根因。"
+    },
+    {
+      "id": "dit_resolution",
+      "status": "reviewed_by_author",
+      "evidence": "测面积到配对项的关系，系统代算；整体成本不强套倍率。"
+    },
+    {
+      "id": "coffee_changes",
+      "status": "reviewed_by_author",
+      "evidence": "不执行、不算数；接受单因素或组合实验，不预设口味结果。"
+    }
+  ],
+  "runtime_contract": [
+    "world.facts是公开背景；按用户自然请求由宿主语义匹配observation id，不要求用户选命令或精确关键词。",
+    "未设定观察如实说明缺少设定；可讨论假设分支，但不伪造外部事实。",
+    "rubric是可观察的证据方向，不是每题必须命中的隐藏清单；遗漏不自动判错。",
+    "kind=hint及完整答案/公式揭示标reveals=true；正常任务观测不自动等同教学提示。",
+    "分数或报告仅针对回答实际支持的concept/dimension，不把回合目标节点整组同分。",
+    "用户说不知道/不想想/告诉我即闭环揭晓；不强制补漏。"
+  ],
+  "source_review": [
+    {
+      "url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/attention-scoring-functions.html",
+      "read_scope": "本轮读取官方11.3页面；masked softmax机制。伪代码与0.7结果为编者设定。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2205.14135",
+      "read_scope": "本轮读取论文摘要；精确注意力、tiling与IO，不声称读核代码。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2309.06180",
+      "read_scope": "本轮读取论文摘要；KV随请求与长度动态增长。字节公式是张量形状推导，非论文实测。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2305.18290",
+      "read_scope": "本轮读取论文摘要；偏好信号与直接优化，不要求推导loss。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2103.00020",
+      "read_scope": "本轮读取论文摘要；图文匹配与迁移。定位方案为开放设计，不冒充CLIP原文方案。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2005.11401",
+      "read_scope": "本轮读取论文摘要；参数与非参数记忆结合。报销链路为虚构反例。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2004.04906",
+      "read_scope": "本轮读取论文摘要；检索阶段候选上下文。未据此硬定生成错误原因。"
+    },
+    {
+      "url": "https://arxiv.org/html/2407.21783v3",
+      "read_scope": "本轮读取报告章节/正文入口；数据、SFT、DPO、污染与视觉章节。微型场景并非报告实测。"
+    },
+    {
+      "url": "https://google.github.io/adk-docs/safety/",
+      "resolved_url": "https://adk.dev/safety/",
+      "read_scope": "本轮官方页面可达并跳转；权限与安全边界。付款状态机为编者思想实验，不声称某支付API支持相同契约。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2212.09748",
+      "read_scope": "本轮读取论文摘要；latent patches与Transformer。4倍/16倍为二维网格及全注意力形状推导。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2306.00978",
+      "read_scope": "本轮读取论文摘要；量化与离线激活统计。子任务退步及其成因为虚构待检验设定。"
+    },
+    {
+      "url": "https://arxiv.org/abs/2211.09110",
+      "read_scope": "本轮读取论文摘要；多场景多指标评估，不能以均分替代目标任务。"
+    },
+    {
+      "url": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
+      "read_scope": "本轮读取NIST官方DOE入门；可控因素、响应、交互与事先实验设计。咖啡为编者例子。"
+    }
+  ],
+  "cross_domain_claim": "仅验证更换含concepts的数据包可运行，非任意知识体系诊断效果已验证。",
+  "independent_validation": {
+    "record": "../calibration/v2_experience/RESULTS.md",
+    "scope": "两回合独立模拟用户；独立宿主含澄清/暂停/恢复/放弃/代算与预算边界；不是全部内容的盲测或真人验收。"
+  },
+  "status": "historical_design_audit_only"
+}

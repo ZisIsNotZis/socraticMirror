@@ -1,0 +1,1 @@
+{"type":"connect","id":"example-link","anchors":[{"ref":"a","node":"kv_cache"},{"ref":"b","node":"prefix_caching"}],"relation":"长对话里我想到旧的计算可以留下来。换成十个人读同一份文档，我追问的是哪些计算对大家仍然相同。","boundary":"只要前面有一个位置的输入不同，后面即便文字相同，也不能直接假定计算结果还能共用。"}

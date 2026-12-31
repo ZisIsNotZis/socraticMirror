@@ -200,7 +200,7 @@ class StateTests(unittest.TestCase):
         text = '''- id: a\n  name: Alpha\n  aliases:\n  - Alias\n  cluster: math\n  importance: high\n  source:\n    type: textbook\n    ref: https://example.org/ — Chapter\n      One\n    confidence: high\n  requires: []\n- id: b\n  name: Beta\n  importance: low\n  cluster: math\n  requires:\n  - a\n'''
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'graph.yaml'
-            path.write_text(text)
+            path.write_text(text, encoding='utf-8')
             state = engine.initialize(path)
             self.assertEqual(state['nodes']['a']['concept']['source']['ref'], 'https://example.org/ — Chapter One')
             self.assertGreater(engine.mastery(state['nodes']['b']), engine.mastery(state['nodes']['a']))

@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Socratic Mirror short sessions v2",
+  "description": "Structural contract. engine/session.py validate additionally replays the event log and verifies provenance/hash/transition invariants. Legacy v1 is separate.",
+  "type": "object",
+  "required": [
+    "version",
+    "revision",
+    "goal",
+    "focus",
+    "graph",
+    "deck",
+    "deck_hash",
+    "budget",
+    "initial_budget",
+    "phase",
+    "active_episode",
+    "episodes",
+    "events"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 2
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "focus": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": [
+        "hash",
+        "nodes",
+        "dependency_exclusions"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "nodes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "concept"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "concept": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "importance",
+                  "requires"
+                ]
+              }
+            }
+          }
+        },
+        "dependency_exclusions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "node",
+              "requires",
+              "reason"
+            ]
+          }
+        }
+      }
+    },
+    "deck": {
+      "type": "object",
+      "required": [
+        "version",
+        "domain",
+        "episodes"
+      ]
+    },
+    "deck_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "max_turns",
+        "max_episodes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "max_episodes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "initial_budget": {
+      "type": "object",
+      "required": [
+        "max_turns",
+        "max_episodes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "max_turns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "max_episodes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "phase": {
+      "enum": [
+        "ready",
+        "active",
+        "paused",
+        "complete"
+      ]
+    },
+    "active_episode": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "episodes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/episode"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "seq",
+          "input",
+          "receipt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "input": {
+            "$ref": "#/$defs/event"
+          },
+          "receipt": {
+            "type": "object",
+            "required": [
+              "revision"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "enum": [
+            "open",
+            "answer",
+            "self_rating",
+            "observe",
+            "prompt",
+            "evidence",
+            "close",
+            "pause",
+            "resume",
+            "extend",
+            "retract"
+          ]
+        }
+      }
+    },
+    "episode": {
+      "type": "object",
+      "required": [
+        "episode_id",
+        "status",
+        "turns",
+        "evidence",
+        "questions",
+        "user_turns",
+        "turn_limit",
+        "opened_at"
+      ],
+      "properties": {
+        "episode_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "enum": [
+            "open",
+            "closed"
+          ]
+        },
+        "turns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "seq",
+              "role",
+              "text"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "user",
+                  "assistant"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "questions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "user_turns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "turn_limit": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "opened_at": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "reason": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "object",
+          "required": [
+            "answer",
+            "why",
+            "limits"
+          ]
+        },
+        "self_rating": {
+          "type": "object",
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "can_explain",
+                "unsure",
+                "cannot"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "after_close": {
+              "type": "boolean",
+              "description": "#3254: filled in at or after this episode closed."
+            },
+            "after_reveal": {
+              "type": "boolean",
+              "description": "#3254: filled in only after the explanation had been delivered."
+            }
+          }
+        },
+        "closed_at": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "id",
+        "answer_id",
+        "concept_id",
+        "dimension",
+        "result",
+        "reason",
+        "quote",
+        "support",
+        "start",
+        "end",
+        "scope"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dimension": {
+          "enum": [
+            "mechanism",
+            "application",
+            "boundary"
+          ]
+        },
+        "result": {
+          "enum": [
+            "supported",
+            "partial",
+            "misconception",
+            "unverified"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string"
+        },
+        "support": {
+          "enum": [
+            "independent",
+            "hinted",
+            "transfer_after_reveal"
+          ]
+        },
+        "start": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "end": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "retracted": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

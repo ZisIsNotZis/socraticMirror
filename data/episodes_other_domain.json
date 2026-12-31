@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "domain": "everyday-experiments",
+  "provenance": {
+    "authored": "2026-11-13",
+    "status": "portability_fixture",
+    "worlds": "纯思考实验；验证换数据可运行，不是非ML诊断效度认证。"
+  },
+  "concepts": [
+    {
+      "id": "controlled_comparison",
+      "name": "可比较的对照",
+      "cluster": "experimental_reasoning",
+      "importance": "high",
+      "requires": [],
+      "source": {
+        "type": "handbook",
+        "ref": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "scope_of_inference",
+      "name": "结论的适用范围",
+      "cluster": "experimental_reasoning",
+      "importance": "high",
+      "requires": [
+        "controlled_comparison"
+      ],
+      "source": {
+        "type": "handbook",
+        "ref": "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "episodes": [
+    {
+      "id": "coffee_changes",
+      "domain": "everyday-experiments",
+      "title": "咖啡为什么变好喝",
+      "concepts": [
+        "controlled_comparison",
+        "scope_of_inference"
+      ],
+      "format": "thought_experiment",
+      "opening": "你同时换了咖啡豆和研磨粗细，觉得比昨天好喝。现在想知道是不是豆子的功劳，你会怎样比较？只聊设计，不用真的做咖啡。",
+      "world": {
+        "facts": {
+          "setting": "两种豆子和两种粗细都可在思想实验中组合；口味判断可能有波动，没有预定哪种更好。"
+        },
+        "observations": [
+          {
+            "id": "conditions",
+            "requests": [
+              "能分别改吗",
+              "还有旧豆子吗"
+            ],
+            "text": "旧豆子、新豆子与两种研磨设置都可用；水、配方和器具可以保持一致。",
+            "kind": "observation",
+            "reveals": false,
+            "links": []
+          },
+          {
+            "id": "results",
+            "requests": [
+              "比较结果呢",
+              "做完怎样"
+            ],
+            "text": "没有预设实验结果。先说明怎样比较，系统不会为了某个答案编出哪杯更好喝。",
+            "kind": "observation",
+            "reveals": false,
+            "links": []
+          },
+          {
+            "id": "hint",
+            "requests": [
+              "给个提示"
+            ],
+            "text": "可以想一组能区分“换豆子”和“改粗细”影响的比较，而不只重做昨天与今天两杯。",
+            "kind": "hint",
+            "reveals": true,
+            "links": []
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "concept_id": "controlled_comparison",
+          "dimension": "application",
+          "criterion": "提出能分开因素影响的可比较设计，允许单因素对照或适当的组合实验。",
+          "acceptable_alternatives": [
+            "固定粗细比较两种豆子，再看另一粗细是否一致",
+            "比较完整组合并保持其他条件一致"
+          ],
+          "elicitation": "primary"
+        },
+        {
+          "concept_id": "scope_of_inference",
+          "dimension": "boundary",
+          "criterion": "不过度把一次偏好归因给唯一因素或普遍规律。",
+          "acceptable_alternatives": [
+            "重复/盲评/换顺序减少波动",
+            "明确只能说明当前配方下的偏好"
+          ],
+          "elicitation": "only_if_user_discusses"
+        }
+      ],
+      "resolution": {
+        "answer": "同时变了两个因素，单凭昨天与今天的差异还分不清。可以先固定研磨粗细比较豆子，或比较两种豆子与两种粗细的组合。",
+        "why": "比较条件需要让不同解释能被区分；若有交互，豆子的优势也可能随粗细改变。",
+        "limits": "没有要求唯一实验顺序，也不宣称一次品尝能代表长期或所有人的偏好。"
+      },
+      "source_refs": [
+        "https://www.itl.nist.gov/div898/handbook/pri/section1/pri11.htm"
+      ]
+    }
+  ]
+}

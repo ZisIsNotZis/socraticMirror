@@ -1,0 +1,920 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一起探索 · Socratic Mirror</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#183c36;font:16px/1.75 system-ui;margin:0;overflow-wrap:anywhere}
+main{width:min(740px,92%);margin:5vh auto 12vh}header,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between;border-bottom:1px solid #ced6ce;padding-bottom:14px}
+h1{font-size:1.8rem;line-height:1.4;margin:30px 0 10px;text-wrap:balance}article,form,fieldset{background:white;border:1px solid #dce2db;border-radius:15px;padding:20px;margin:16px 0;min-width:0}
+.mine{background:#e4efe7;margin-left:8%}p{white-space:pre-wrap;margin:8px 0}small,summary,label,#status{font-size:14px;color:#49665e}
+select{width:100%;max-width:100%;margin:4px 0 10px}button,textarea,select{font:inherit;border:1px solid #bbcbc5;border-radius:12px;background:white;color:inherit;padding:8px 14px}
+button,summary,input{cursor:pointer}button:hover{border-color:#148469}button:disabled{opacity:.48;cursor:default}.primary{background:#155644;color:white}textarea{width:100%;resize:vertical;display:block;margin:6px 0 14px}input{accent-color:#155644;width:17px;height:17px;vertical-align:middle}
+pre{max-height:40vh;overflow:auto;white-space:pre-wrap;font-size:13px;background:#f6f5ef;padding:12px}
+#status{position:sticky;top:0;background:#f6f5ef;padding:8px 0;color:#913e1a}#status:empty{padding:0}code{user-select:all}
+#phrase{display:block;width:100%;height:auto;font:inherit;padding:9px;border:1px solid #bbcbc5;border-radius:10px;cursor:text}
+#hitList mark{background:#ffe49c;color:#183c36}
+html{scrollbar-color:#77968b #f6f5ef;caret-color:#155644}::selection{background:#b6e4d3;color:#183c36}::placeholder{color:#587069}
+:focus-visible{outline:3px solid #1e765f;outline-offset:3px}button:active:not(:disabled){background:#e0efe6;color:#183c36}
+button,summary{min-height:42px}summary{padding:7px 0;font-weight:600;font-size:15px}summary:hover{color:#154f3e;text-decoration:underline;text-underline-offset:4px}
+blockquote{white-space:pre-wrap;margin:12px 0;background:#edf4ee;padding:12px 15px;border-radius:10px}
+#library h2{font-size:1.25rem;margin:26px 0 8px}#library h3{font-size:1rem;margin:6px 0}
+#library .entry{border-top:1px solid #ccd6cf;padding:15px 0}#library .entry>p{font-size:15px}
+#library .line{background:transparent;padding:0;border:0;border-radius:0}#library input[type=search]{cursor:text;width:100%;height:auto;display:block;font:inherit;border:1px solid #bbcbc5;padding:10px 14px;border-radius:10px;margin-bottom:12px}
+#library .warn{color:#8a351b}#libraryStatus{position:sticky;top:0;color:#16574c;background:#f6f5ef;font-size:15px;z-index:1}#libraryStatus:not(:empty){padding:12px 0;border-bottom:1px solid #ced6ce}
+#libraryStatus[data-error=true]{color:#8a351b}#library .compact{font-size:14px;padding:6px 12px}#library details{margin-top:6px}
+#library .entry>details[open]{background:white;padding:0 15px 16px;border-radius:12px}
+#library textarea,.row>*{min-width:0;max-width:100%;overflow-wrap:anywhere}.labelPair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.labelPair label{min-width:0}
+#openLibrary,#closeLibrary{font-size:14px;padding:6px 12px}#openLibrary{margin-left:auto}header small{font-variant-numeric:tabular-nums}
+@media(max-width:550px){main{margin-top:15px}article,form,fieldset{padding:15px}h1{font-size:1.5rem}.labelPair{grid-template-columns:1fr;gap:0}button{font-size:15px;padding:8px 11px}header{gap:7px}header small{display:none}#library textarea{font-size:16px}}
+.sm-preview{--line:#7da997;background:radial-gradient(#205a4412 1px, transparent 1px) 0 0/16px 16px,#f7fbf8;border:1px solid #cbd9d0;border-radius:22px;padding:22px 18px;margin:20px 0;text-align:center;overflow:hidden}
+.sm-head{display:flex;flex-direction:column;align-items:center}
+.sm-orbit{font-size:.8rem;font-weight:700;letter-spacing:.1em;color:#456a5b}
+.sm-head h2,.sm-nodehead h3{display:inline-block;line-height:1.45;border-radius:24px;padding:9px 24px;margin:10px 0 0;background:#155644;color:white;font-size:1.22rem}
+.sm-nodehead h3{margin:0;background:#e0efe6;color:#155644;border:1px solid var(--line);font-size:1.08rem}
+.sm-branch,.sm-point,.sm-leaf{position:relative}
+.sm-branch:before,.sm-point:before,.sm-leaves:before,.sm-leaf:before{content:'';display:block;margin:auto;height:22px;width:2px;background:var(--line)}
+.sm-point{background:none;border:0;padding:0;margin:0 auto;min-width:0}
+.sm-point-number,.sm-classification{display:inline;color:#49665e;font-size:14px;background:#f7fbf8}
+.sm-point-number:after{content:' · '}
+.sm-leaves{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));position:relative;padding-top:18px}
+.sm-leaves:before{height:18px;position:absolute;top:0;left:calc(50% - 1px)}
+.sm-leaf:before{height:18px}
+.sm-leaf:after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--line)}
+.sm-leaf:first-child:after{left:50%}.sm-leaf:last-child:after{right:50%}
+.sm-leaf-body,.sm-reason,.sm-quote{margin:0 5px;background:white;border:1px solid #cadcd3;border-radius:14px;padding:14px;text-align:left}
+.sm-leaf-body{height:calc(100% - 18px);box-shadow:0 3px 6px #183c3608}
+.sm-leaf-move{font-weight:650;color:#805b1d;margin:0 0 7px;font-size:15px}
+.sm-quote-label{display:block;color:#597367;font-size:.8rem}.sm-leaf .sm-quote-text:before{content:'“'}.sm-leaf .sm-quote-text:after{content:'”'}.sm-quote-text{white-space:pre-wrap}
+.sm-verify,.sm-ref{margin:12px 0 6px;font-size:14px;padding:6px 12px;border-radius:18px}
+.sm-suggestion{border:1px dashed #8eb2a0;border-radius:15px;padding:16px;text-align:left;background:#eef5ec;margin-top:18px}
+.sm-suggestion-kicker{font-weight:700}.sm-ref{margin:4px}.sm-head p{font-size:.9rem;color:#49665e}
+@media(max-width:580px){
+ .sm-preview{padding:18px 12px}.sm-leaves{display:block;padding-top:0;border-left:2px solid var(--line);margin:10px 0 0 6px}
+ .sm-leaves:before{display:none}.sm-leaf:before{position:absolute;width:15px;left:0;height:2px;top:24px}
+ .sm-leaf:after{display:none}.sm-leaf-body{margin:9px 0 0 15px;padding:12px}
+}
+#tools,#review details,#composer details{margin:8px 0}
+#tools[open]{padding:0 14px;border:1px solid #ced6ce;border-radius:12px}
+#routes button{font-size:14px;padding:6px 10px;border-radius:18px}
+#routes{margin:0 0 10px}#routes[hidden]{display:none}
+#review article:focus{outline:2px solid #34795f}
+#review textarea{width:100%;min-height:90px}
+dialog{padding:10px;width:96vw;max-width:1400px;height:94vh;border:0;border-radius:18px;background:#f6f5ef}
+dialog::backdrop{background:#153b36aa}iframe{display:block;border:0;width:100%;height:calc(100% - 56px)}
+</style>
+<main><header><b>Socratic Mirror</b><small id="modelLabel">{{MODEL}}</small><button id="openLibrary" disabled>已保存的地图</button><button id="closeLibrary" hidden>回到对话</button></header>
+<section id="library" hidden>
+<h1 tabindex="-1" id="libraryTitle">已保存的地图</h1>
+<small>这里的内容只在本机查看和修改，不会发送给主持。导出的地图含个人原话，请妥善保管。</small>
+<div id="libraryStatus" role="status"></div>
+<div id="records"></div></section>
+<section id="conversation"><div id="status" role="status"></div>
+<section id="intro"><h1>看看你是怎样判断的</h1><p>选一个大模型话题。主持会给一个具体处境，再顺着你的理由换个条件。随时可以换方向，或把刚才的思路画成图。</p>
+<button id="example">试试从模型评测聊起</button></section>
+<div id="chat"></div>
+<details id="experiment"><summary>改一个条件，自己算一遍</summary>
+<p>选一组对照，先猜结果。只在本机试算，不发给主持，不记入地图。</p>
+<div class="row"><button id="labQuant" type="button">权重没变，误差会变吗？</button><button id="labRetrieve" type="button">查到了就能读到吗？</button><button id="labScore" type="button">同一份答案能得几分？</button></div>
+<output id="labResult" style="display:block;white-space:pre-wrap;overflow-wrap:anywhere"></output>
+<div class="row" id="variants"></div>
+<form id="labForm" hidden><label>换个参数再试 <input id="labInput" maxlength="96"></label><button>重新计算</button></form>
+</details>
+<form id="composer"><div id="routes" hidden><small>想换个聊法？点一下填入，再发送。</small><div class="row"><button type="button" id="continueTopic">换个条件继续</button><button type="button" id="explainTopic">先讲给我听</button><button type="button" id="auditReason">核对依据</button></div></div><textarea aria-label="你的话" id="line" rows="3" placeholder="例如，带我看看我对大模型评测的理解"></textarea>
+<label><input type="checkbox" id="agree"> 同意把本轮对话发送到内网 {{MODEL}}（明文传输，请勿输入秘密）</label>
+<label><input id="practice" type="checkbox"> 整理时附一项纸上练习（有独立推理时可选）</label>
+<p id="pending" hidden></p><p class="row"><button id="send" class="primary">发送</button><button type="button" id="draft">画出我的思路</button><button type="button" id="undo">撤回上一轮</button></p>
+<small>先看图，确认后再保存。继续聊天会清除草稿。</small></form>
+<section id="review"></section>
+<details id="tools" hidden><summary>更多工具 · 找原话、补记遗漏</summary>
+<details id="checkSource" hidden><summary>搜索这次聊天里的原话</summary>
+<label>查本轮原话 <input id="phrase" type="search" autocomplete="off" spellcheck="false" placeholder="输入或粘贴几个字"></label>
+<small>想确认某个想法是自己先说的，还是主持先提示的？输入几个字，看看它最早出现在哪一轮。</small>
+<p id="hitCount" role="status"></p><div id="hitList"></div></details>
+<details id="manual" hidden><summary>把漏掉的想法补进地图</summary>
+<form id="localNote" autocomplete="off">
+<p>每次加入一条，可以重复选录。本人选录优先于同次发言的模型条目，依赖原条目的归纳会隐藏。加入后请重新勾选，未保存的归纳编辑会重置。</p>
+<label>选一条自己的发言<select id="turn"></select></label>
+<p id="source"></p>
+<label>保留的连续原话（可删去首尾）<textarea id="quote"></textarea></label>
+<label>搜索概念名称或别名<textarea rows="1" id="searchConcept" placeholder="例如：评测"></textarea></label>
+<label>相关概念<select id="concept"></select></label>
+<label>当时是怎么想到的？
+<select id="kind"><option value="">请选择</option><option value="hint">听过提示后说出</option><option value="mention">只提到了概念</option><option value="derive">自己现场推导</option><option value="explain">独立解释原理</option></select></label>
+<small>后两项需要能从原话中看到自己的理由。</small>
+<label>这句话说到哪一步了？<select id="stage"></select></label>
+<small>猜想不会提高预测。计划可以体现思路，实际结果另需证据。观察只记录你的自述。</small>
+<label>记录理由<textarea id="why" placeholder="哪些来自提示？哪些是自己推出来的？检验做到哪一步了？"></textarea></label>
+<small id="localPath"></small><p id="localWarning" role="status"></p>
+<button class="primary" id="saveNote" disabled>加入待核对条目</button></form></details>
+</details>
+<details id="feedback" hidden><summary>可选 · 回顾这次体验</summary>
+<form id="reflection" autocomplete="off"><small>每项都可以跳过。默认只记录已选项和轮数。手写内容和主动摘录的句子会进入下载，请先检查预览，留意隐私。不会提交给主持或研究者。继续对话或刷新后重置。</small>
+<div id="choices"></div><pre id="preview" aria-live="polite"></pre>
+<button id="exportNote" disabled type="button">下载预览文字</button>
+<button id="forgetNote" type="button">清除体验记录</button></form></details>
+<footer><button id="clear">清空本轮</button><p><small>关闭标签页后，本轮仍在本机进程内。清空不删除已存地图。终端按 Ctrl+C 退出。</small></p></footer></section></main>
+<dialog id="atlasView"><button id="closeAtlas">返回</button><iframe title="已保存的完整知识地图" sandbox="allow-scripts"></iframe></dialog>
+<script>
+/* Local, read-only visual preview for a reviewed draft. No storage or network. */
+(function (global) {
+  'use strict';
+
+  const meaning = {
+    derive: '你在现场给出了自己的理由',
+    explain: '你独立解释了原理',
+    hint: '这条想法是在得到提示后出现',
+    mention: '原话提到了概念，暂不代表掌握',
+    transfer: '你把想法用到了新情境',
+    limit: '你指出了具体疑点'
+  };
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function drawPreview(root, events, concepts, stages, kinds, onPick) {
+    if (!root) return;
+    root.replaceChildren();
+    root.classList.add('sm-preview');
+    const list = Array.isArray(events) ? events : [];
+    const names = concepts || {};
+
+    const kindNames = kinds || {};
+    const turns = list.filter(e => e && e.type === 'turn' && Array.isArray(e.claims));
+    const summary = list.find(e => e && e.type === 'insight');
+
+    const heading = el('div', 'sm-head');
+    heading.append(el('span', 'sm-orbit', '本轮地图 · 尚未保存'), el('h2', '', '我的思路'));
+
+    root.append(heading);
+    if (!turns.length) {
+      root.append(el('p', 'sm-empty', '目前没有可预览的原话条目。'));
+      return;
+    }
+
+    const groups = new Map();
+    turns.forEach(event => event.claims.forEach(claim => {
+      if (!claim || !claim.node) return;
+      if (!groups.has(claim.node)) groups.set(claim.node, []);
+      groups.get(claim.node).push({ event, claim });
+    }));
+
+    const canvas = el('div', 'sm-canvas');
+    canvas.append(el('div', 'sm-spine'));
+    groups.forEach((items, id) => {
+      const nodeNames = Array.isArray(names[id]) ? names[id] : [id];
+      const branch = el('section', 'sm-branch');
+      branch.setAttribute('aria-label', '概念：' + (nodeNames[0] || id));
+      const nodeHead = el('div', 'sm-nodehead');
+      nodeHead.append(el('h3', '', nodeNames[0] || id));
+      branch.append(nodeHead);
+      const evidenceList = el('div', 'sm-evidence-list');
+      items.forEach(({ event, claim }, index) => {
+        const point = el('article', 'sm-point');
+        point.append(el('small', 'sm-point-number', '发言 ' + event.id.split('-').pop()));
+        const raw = typeof claim.quote === 'string' ? claim.quote.trim() : '';
+        if (raw && !claim.branches?.length) {
+          const quote = el('blockquote', 'sm-quote');
+          quote.append(el('span', 'sm-quote-label', '本人原话'), el('span', 'sm-quote-text', raw));
+          point.append(quote);
+        }
+        const stage = ({plan:'这是检查思路，还不能当成检查结果',guess:'这是猜想，仍待验证',observed:'你描述了实际观察',reasoning:'你说出了判断的依据'})[claim.stage]
+        const origin = claim.kind === 'hint' ? meaning.hint : claim.kind === 'mention' && claim.stage === 'observed' ? '你报告了实际观察，这不代表独立推理' : claim.kind === 'mention' ? meaning.mention : stage || meaning[claim.kind]
+        point.append(el('p','sm-classification',origin || kindNames[claim.kind] || '待核对'))
+        if (!claim.branches?.length && claim.why && !claim.why.includes(raw)) point.append(el('p','sm-reason',claim.why))
+        const leaves = Array.isArray(claim.branches) ? claim.branches.slice(0, 3) : [];
+        if (leaves.length) {
+          const leafGroup = el('div', 'sm-leaves');
+          leafGroup.style.setProperty('--n',leaves.length);
+          leaves.forEach((leaf) => {
+            if (!leaf || typeof leaf !== 'object') return;
+            const box=el('div','sm-leaf'),leafCard=el('div','sm-leaf-body');box.append(leafCard);
+            if (typeof leaf.move === 'string' && leaf.move.trim()) leafCard.append(el('p', 'sm-leaf-move', ({区分:'你区分了什么',条件:'你考虑的条件',解释:'你解释了原因',反例:'你考虑了另一种可能',边界:'还不能确定什么',检验:'你想怎么检查',观察:'你描述了实际看到的结果',提及:'你提到了这个概念',提示:'你沿用了提示'})[leaf.move]||leaf.move));
+            if (typeof leaf.span === 'string' && leaf.span.trim()) {
+              leafCard.append(el('span','sm-quote-text',leaf.span.trim()))
+            }
+            leafGroup.append(box);
+          });
+          point.append(leafGroup);
+        }
+
+        const verify = el('button', 'sm-verify', '核对这条原话');
+        verify.type = 'button';
+        verify.addEventListener('click', () => { if (typeof onPick === 'function') onPick(event.id); });
+        point.append(verify);
+        evidenceList.append(point);
+      });
+      branch.append(evidenceList);
+      canvas.append(branch);
+    });
+    root.append(canvas);
+
+    if (summary) {
+      const note = el('aside', 'sm-suggestion');
+      note.append(el('span', 'sm-suggestion-kicker', '可选练习'));
+
+      if (summary.boundary) note.append(el('p', 'sm-boundary', '尚未验证：' + summary.boundary));
+      if (summary.reason) note.append(el('p', '', '值得试：' + summary.reason));
+      if (summary.next) note.append(el('p', '', '下一步：' + summary.next));
+      if (summary.test) note.append(el('p', '', '观察：' + summary.test));
+      if (summary.focus) {
+        const focusNames = Array.isArray(names[summary.focus]) ? names[summary.focus] : [summary.focus];
+        note.append(el('p', 'sm-focus', '建议关注：' + (focusNames[0] || summary.focus)));
+      }
+      const refs = turns.filter(event => Array.isArray(summary.refs) && summary.refs.includes(event.id));
+      const refline = el('div', 'sm-refline');
+      refline.append(el('span', '', '依据：'));
+      refs.forEach(event => {
+        const button = el('button', 'sm-ref', '发言 ' + String(event.id).split('-').pop());
+        button.type = 'button';
+        button.addEventListener('click', () => { if (typeof onPick === 'function') onPick(event.id); });
+        refline.append(button);
+      });
+      note.append(refline);
+      root.append(note);
+    }
+  }
+
+  global.drawPreview = drawPreview;
+})(window);
+
+
+const $=id=>document.getElementById(id)
+const token=location.hash.slice(1)||sessionStorage.keyMirror
+history.replaceState(null,'','/')
+if(token)sessionStorage.keyMirror=token
+let state, waiting=false, timer, elapsedTimer
+function pending(seconds){
+ clearInterval(elapsedTimer)
+ const node=$('pending')
+ node.hidden=seconds==null
+ if(node.hidden){node.textContent='';return}
+ const start=performance.now()-seconds*1000
+ function update(){
+  const t=Math.floor((performance.now()-start)/1000)
+  node.textContent='正在等主持回复 · '+Math.floor(t/60)+' 分 '+t%60+' 秒。服务繁忙时可能需要几分钟。可以离开此页，保持本机服务运行即可，无需重复发送。'
+ }
+ update();elapsedTimer=setInterval(update,1000)
+}
+function add(parent,tag,text=''){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+function trace(box,messages,reply,index){
+ const d=add(box,'details');add(d,'summary','查看输入消息与原始回复')
+ const version=state.version
+ d.ontoggle=async()=>{
+  if(!d.open||d.childElementCount>1)return
+  const note=add(d,'small','读取本机请求记录…')
+  try{
+   let body={messages},finish
+   if(index!==undefined){
+    const res=await fetch('/api',{method:'POST',headers:{'X-Session':token||'','Content-Type':'application/json'},body:JSON.stringify({action:'request_body',version,index})})
+    if(!res.ok)throw Error()
+    const record=await res.json()
+    if(!d.isConnected)return
+    body=JSON.parse(record.body)
+    if('reply' in record)reply=record.reply
+    finish=record.finish
+    note.textContent='客户端请求体 · SHA-256 '+record.sha256
+    const download=add(add(d,'p'),'button','下载请求原文（含本轮对话）')
+    download.type='button'
+    download.onclick=()=>{
+     const link=document.createElement('a')
+     link.href=URL.createObjectURL(new Blob([record.body],{type:'application/json'}))
+     link.download='request-'+record.sha256.slice(0,12)+'.json';link.click()
+     setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+    }
+   }else note.textContent='回放消息 · 没有原始请求体'
+   add(d,'pre',JSON.stringify({request:body,reply,finish},null,2))
+  }catch{
+   note.textContent='无法读取本轮请求，请刷新后重新查看。'
+  }
+ }
+}
+function controls(){
+ const busy=waiting||state?.busy||!state
+ $('send').disabled=busy||(!$('agree').checked&&!isLab())||!$('line').value.trim()
+ $('draft').disabled=busy||!$('agree').checked||!state?.history.length
+ $('undo').disabled=busy||!state?.history.length
+ $('line').disabled=busy
+ $('clear').disabled=!state
+ $('openLibrary').disabled=!state
+ if($('retry'))$('retry').disabled=busy||!$('agree').checked
+ $('review').inert=busy
+ $('manual').inert=busy
+ $('checkSource').inert=busy
+}
+let generation=0
+async function run(action,params={}){
+ const requestGeneration=++generation
+ clearTimeout(timer)
+ const remote=['chat','draft','retry'].includes(action)
+ const previous=state
+ waiting=true;controls()
+ if(remote)pending(0)
+ $('status').textContent=['chat','draft','retry'].includes(action)?'主持处理中，可清空本轮丢弃结果。':'正在同步本机会话…'
+ try{
+  const res=await fetch('/api',{method:'POST',headers:{'X-Session':token||'','Content-Type':'application/json'},body:JSON.stringify({action,version:state?.version,consent:$('agree').checked,...params})})
+  if(requestGeneration!==generation)return
+  if(action==='download'&&res.ok){
+   const link=document.createElement('a');link.href=URL.createObjectURL(await res.blob());link.download='我的知识地图.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);$('status').textContent='';return
+  }
+  if(!res.ok)throw Error(res.status===403?'请使用启动终端里的完整私密链接。':'操作未完成，请刷新核对本机状态。')
+  const next=await res.json()
+  if(requestGeneration!==generation||state&&next.version<state.version)return
+  state=next
+  if(action==='clear')$('practice').checked=false
+  pending(state.busy?state.elapsed||0:null)
+  if(action==='clear'||((action==='chat'||(action==='state'&&previous?.busy&&state.history.length>previous.history.length))&&!state.error))$('line').value=''
+  if(action==='clear')$('agree').checked=false
+  $('status').textContent=state.error||(state.busy?'此前的请求仍在处理。可在终端按 Ctrl+C 退出。':'')
+  render()
+  if(state.busy)timer=setTimeout(()=>run('state'),15000)
+  if(action==='state'&&state.local_only&&!previous)openLibrary()
+  if(['draft','retry','note','unselect'].includes(action)||state.saved)$('review').scrollIntoView()
+  else if(action==='chat')$('chat').lastElementChild?.scrollIntoView()
+ }catch(err){
+  if(requestGeneration!==generation)return
+  if(remote&&state===previous&&err instanceof TypeError){
+   // The local request may outlive the browser connection. Never repeat it here.
+   $('status').textContent='连接中断，正在核对本机结果。'
+   const version=previous.version
+   await run('state')
+   if(state?.version>version&&!state.busy&&!state.error&&action==='chat')$('line').value=''
+   return
+  }
+  pending(null)
+  $('status').textContent=err.message
+ }
+ finally{if(requestGeneration===generation){waiting=false;controls()}}
+}
+function reflect(history,hasDraft){
+ const turns=history.length/2
+ const box=$('feedback'),choices=$('choices')
+ box.hidden=!turns;box.open=false;choices.replaceChildren()
+ $('preview').textContent='';$('exportNote').disabled=true
+ choices.onchange=$('forgetNote').onclick=$('exportNote').onclick=null
+ if(!turns)return
+ const focus=add(choices,'fieldset')
+ add(focus,'legend','有哪一问特别想回看？（可跳过）')
+ const turn=add(add(focus,'label','选择主持的回复'),'select')
+ turn.id='focusTurn';turn.add(new Option('只记录整体体验',''))
+ for(let i=1;i<=turns;i++)turn.add(new Option('第 '+i+' 轮',i))
+ const local=add(focus,'div');local.hidden=true
+ const note=add(add(local,'label','当时你以为它想问什么？没听懂也可以直接写。'),'textarea')
+ note.id='interpretation';note.spellcheck=false
+ const original=add(add(local,'label','原回复仅供回看。选中想保留的文字，再点下方按钮。'),'textarea')
+ original.id='focusReply';original.readOnly=true;original.rows=5
+ const take=add(local,'button','把选中原句加入预览');take.type='button';take.disabled=true
+ const remove=add(local,'button','移除摘录');remove.type='button';remove.hidden=true
+ add(local,'small','切换轮次会清除这段复述和摘录。下方选项仍评价整体体验。')
+ let excerpt=''
+ function resetFocus(){
+  note.value='';excerpt='';remove.hidden=true;take.disabled=true
+  local.hidden=!turn.value
+  original.value=turn.value?history[2*Number(turn.value)-1].content:''
+  original.setSelectionRange(0,0)
+ }
+ turn.onchange=resetFocus
+ original.onselect=()=>{take.disabled=original.selectionStart===original.selectionEnd}
+ take.onclick=()=>{
+  const selected=original.value.slice(original.selectionStart,original.selectionEnd)
+  if(!selected.trim())return
+  excerpt=selected;remove.hidden=false;preview()
+ }
+ remove.onclick=()=>{excerpt='';remove.hidden=true;preview()}
+ const questions=[
+  ['题意','我知道它想让我判断什么吗？',['清楚','有些地方要猜','不清楚','没有提问']],
+  ['压力','当时我有多大压力？',['没有','有一点','很大','说不准']],
+  ['转向','我提出换个方向时，主持跟上了吗？',['没试过','跟上了','只跟上一部分','没有跟上']],
+  ['停下','我说停之后，主持还要我回答吗？',['没试过','没有','还在要我回答','说不准']],
+  ['发现','我能说出这次新发现的一个区别吗？',['能，改变了判断','能，判断没变','只是复习','没有','还不确定']]
+ ]
+ if(hasDraft)questions.push(['归纳','草稿写的和我实际表达的一致吗？',['一致','部分一致','不一致','没有可评的归纳']])
+ const rows=questions.map(([name,title,options],i)=>{
+  const group=add(choices,'fieldset');add(group,'legend',title)
+  for(const value of options){
+   const label=add(group,'label');label.style.display='block'
+   const radio=add(label,'input');radio.type='radio';radio.name='item'+i;radio.value=value
+   add(label,'span',' '+value)
+  }
+  return [name,group]
+ })
+ const takeaway=add(add(choices,'label','聊完后，有没有哪两件事比之前分得更清了？也可以写下仍没弄明白的地方。（选填）'),'textarea')
+ takeaway.id='takeaway';takeaway.spellcheck=false
+ function preview(){
+  const lines=[]
+  for(const [name,group] of rows){
+   const selected=group.querySelector('input:checked')
+   if(selected)lines.push(name+' · '+selected.value)
+  }
+  if(takeaway.value.trim())lines.push('聊完后的想法 · '+JSON.stringify(takeaway.value.trim()))
+  if(turn.value&&(note.value.trim()||excerpt)){
+   lines.push('第 '+turn.value+' 轮')
+   if(note.value.trim())lines.push('我的理解 · '+JSON.stringify(note.value.trim()))
+   if(excerpt)lines.push('主持摘录 · '+JSON.stringify(excerpt))
+  }
+  $('preview').textContent=lines.length?['{{MODEL}} 浏览器体验 v2 · '+turns+' 轮',...lines].join('\n'):''
+  $('exportNote').disabled=!lines.length
+ }
+ takeaway.oninput=note.oninput=preview
+ choices.onchange=preview
+ $('forgetNote').onclick=()=>{$('reflection').reset();resetFocus();preview()}
+ $('exportNote').onclick=()=>{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([$('preview').textContent],{type:'text/plain;charset=utf-8'}))
+  link.download='体验记录.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ }
+}
+$('reflection').onsubmit=e=>e.preventDefault()
+function stageOptions(current){
+ const stages=state.stages||{unspecified:'未说明'}
+ return Object.entries(stages).map(([key,text])=>new Option(text,key,key===current,key===current))
+}
+function claimLabels(card,c){
+ const row=add(card,'div');row.className='labelPair'
+ const kind=add(add(row,'label','理由从哪来？'),'select')
+ const names=state.kinds||{derive:'现场推导',explain:'独立解释',hint:'得到提示',mention:'只提到'}
+ for(const [k,name] of Object.entries(names)){
+  if(['transfer','limit'].includes(k)&&k!==c.kind)continue
+  kind.add(new Option(name,k,k===c.kind,k===c.kind))
+ }
+ const before=c.stage||'unspecified'
+ const stage=add(add(row,'label','这句话说到哪一步？'),'select')
+ stage.append(...stageOptions(before))
+ return {read:()=>({kind:kind.value,stage:stage.value}),changed:()=>kind.value!==c.kind||stage.value!==before}
+}
+function prepareNote(h){
+ const panel=$('manual'),turn=$('turn'),quote=$('quote'),search=$('searchConcept'),node=$('concept')
+ panel.hidden=!h.length||state.saved;panel.open=false
+ $('localNote').reset();turn.replaceChildren();node.replaceChildren()
+ $('stage').replaceChildren(...stageOptions('unspecified'))
+ $('source').textContent='';$('localWarning').textContent=''
+ if(panel.hidden)return
+ $('localPath').textContent='完整发言、对应前文和记录理由会写入 '+state.path+'。旧证据保留，旧建议失效。'
+ add(turn,'option','请选择发言').value=''
+ h.forEach((m,i)=>{if(m.role==='user')add(turn,'option',(i+1)+' · '+m.content.slice(0,32)).value=i+1})
+ function searchNodes(){
+  const q=search.value.trim().toLowerCase()
+  node.replaceChildren()
+  const hits=Object.entries(state.concepts).filter(([id,names])=>[id,...names].join(' ').toLowerCase().includes(q))
+  add(node,'option',hits.length?'请选择概念（'+hits.length+'）':'没有匹配的概念，请换个词').value=''
+  for(const [id,names] of hits)add(node,'option',names[0]+' · '+id).value=id
+ }
+ function check(){
+  const text=h[Number(turn.value)-1]?.content
+  const invalid=text&&(!quote.value.trim()||!text.includes(quote.value))
+  $('localWarning').textContent=invalid?'引文需要是这条发言中连续的一段原话。':''
+  $('saveNote').disabled=!text||invalid||!node.value||!$('kind').value||!$('why').value.trim()
+ }
+ turn.onchange=()=>{
+  const i=Number(turn.value)-1
+  quote.value=h[i]?.content||''
+  $('source').textContent=i<0?'':'前文 · '+(h[i-1]?.content||'用户主动提出')+'\n你 · '+h[i].content
+  $('why').value='';$('kind').value='';$('stage').value='unspecified';search.value='';searchNodes();check()
+ }
+ search.oninput=searchNodes
+ $('localNote').oninput=check
+ $('localNote').onsubmit=e=>{
+  e.preventDefault();check()
+  if(!$('saveNote').disabled)
+   run('note',{turn:Number(turn.value),node:node.value,kind:$('kind').value,stage:$('stage').value,quote:quote.value,why:$('why').value,confirm:true})
+ }
+ searchNodes();check()
+}
+function sourceReview(h){
+ const panel=$('checkSource'),query=$('phrase'),list=$('hitList')
+ panel.hidden=!h.length;panel.open=false;query.value=''
+ query.oninput=()=>{
+  const term=query.value.trim()
+  list.replaceChildren();$('hitCount').textContent=''
+  if(!term)return
+  h.forEach((m,i)=>{
+   if(!m.content.includes(term))return
+   const row=add(list,'article')
+   const own=m.role==='user'
+   add(row,'b','发言 '+(i+1)+' · '+(own?'你':'主持'))
+   const text=add(row,'p')
+   m.content.split(term).forEach((part,j)=>{
+    if(j)add(text,'mark',term)
+    text.append(part)
+   })
+   const back=add(row,'button','看前后文')
+   back.onclick=()=>{$('chat').children[i].scrollIntoView({block:'center'})}
+   if(own&&!state.saved){
+    const pick=add(row,'button','选录这条发言')
+    pick.onclick=()=>{
+     if($('turn').value&&!confirm('替换正在编辑的手动选录？已加入的条目不受影响。'))return
+     $('manual').open=true;$('turn').value=String(i+1);$('turn').onchange()
+     $('quote').focus()
+    }
+   }
+  })
+  $('hitCount').textContent='本轮有 '+list.childElementCount+' 条发言逐字匹配'
+ }
+ query.oninput()
+}
+function render(){
+ const {history:h,draft:d,saved,path}=state
+ $('routes').hidden=!h.length||saved
+ $('tools').hidden=!h.length||saved
+ if(!h.length)$('tools').open=false
+ prepareNote(h)
+ sourceReview(h)
+ reflect(h,!!d?.messages)
+ $('intro').hidden=!!h.length;$('composer').hidden=saved
+ const chat=$('chat'),review=$('review');chat.replaceChildren();review.replaceChildren()
+ h.forEach((m,i)=>{
+  const box=add(chat,'article');if(! (i%2))box.className='mine'
+  add(box,'b',(i+1)+' · '+(i%2?'主持':'你'));add(box,'p',m.content)
+  if(i%2)trace(box,[state.system,...h.slice(0,i)],m.content,state.captured[(i-1)/2]?(i-1)/2:undefined)
+ })
+ if(state.failed_request){
+  const failed=add(chat,'article')
+  add(failed,'b','最近一次请求未采用')
+  add(failed,'p','下次模型请求完成后移除。返回为空表示没有可读取的正文。')
+  trace(failed,[],null,'failed')
+ }
+ if(saved){add(review,'h2','已更新本机地图');add(review,'button','打开完整知识地图').onclick=()=>viewAtlas(false);add(review,'button','回看和更正已保存的记录').onclick=openLibrary;add(review,'p','用浏览器打开下面的文件，点开概念即可核对原话。');add(review,'code',path);const download=add(add(review,'p'),'button','下载完整地图副本（含历史原话）');download.onclick=()=>run('download');return}
+ if(!d)return
+ const cards=new Map()
+ if(d.events?.length){
+  drawPreview(add(review,'div'),d.events,state.concepts,state.stages,state.kinds,id=>{
+   const card=cards.get(id);if(card){card.focus();card.scrollIntoView({block:'center'})}
+  })
+ }
+ add(review,'h2',d.events?.length?'哪些想法值得留下？':'本轮还没画出地图')
+ // Audit literal coverage without guessing whether an omitted sentence was important.
+ if(d.events?.length){
+  const evidence=new Map(d.events.filter(e=>e.type==='turn').map(e=>[Number(e.id.split('-').pop()),e]))
+  const gaps=[]
+  h.forEach(({role,content},index)=>{
+   if(role!=='user')return
+   const item=evidence.get(index+1)
+   const spans=(item?.claims||[]).flatMap(c=>c.branches?.length?c.branches.map(b=>b.span):[c.quote]).filter(Boolean)
+   const covered=Array(content.length).fill(false)
+   for(const span of spans){
+    const start=content.indexOf(span)
+    if(start>=0)covered.fill(true,start,start+span.length)
+   }
+   if(covered.every(Boolean))return
+   const pieces=[]
+   for(let i=0;i<content.length;){
+    let j=i+1
+    while(j<content.length&&covered[j]===covered[i])j++
+    pieces.push([covered[i],content.slice(i,j)])
+    i=j
+   }
+   if(pieces.some(([used,t])=>!used&&/[\p{L}\p{N}]/u.test(t)))gaps.push([index+1,pieces])
+  })
+  if(gaps.length){
+   const panel=add(review,'details');panel.id='coverage'
+   add(panel,'summary','有 '+gaps.length+' 条发言未被完整摘录，看看有没有漏掉的理由')
+   add(panel,'p','标黄处没有单独摘入草稿，可能只是提问，也可能有你自己的补充。核对后可改选原话，替换该条记录。')
+   for(const [n,pieces] of gaps){
+    const row=add(panel,'p');add(row,'b','发言 '+n+'　')
+    for(const [used,t] of pieces)add(row,used?'span':'mark',t)
+    add(row,'button','核对这条').onclick=()=>{
+     $('tools').open=$('manual').open=true
+     $('turn').value=String(n);$('turn').onchange();$('quote').focus()
+    }
+   }
+  }
+ }
+ if(d.previous){
+  add(review,'small','第一次 · 无法解析')
+  trace(review,d.messages,d.previous,state.previous_captured?'previous':undefined)
+  add(review,'small','第二次 · 重新生成，内容可能不同')
+ }
+ if(d.messages)trace(review,d.messages,d.reply,state.map_captured?'draft':undefined)
+ if(d.syntax_error&&!d.previous){
+  add(review,'p','第一次返回的格式无法读取。可以再向主持发送同一份对话和概念表，重新生成草稿。内容可能改变，仍需自己核对。也可直接在本机选录。')
+  const retry=add(review,'button','重新生成一次（需勾选同意）')
+  retry.id='retry';retry.onclick=()=>run('retry')
+ }
+ if(d.summary_removed)add(review,'p','有一条归纳依赖已被替换的原话记录，本次不能保存这条归纳。')
+ if(d.invalid&&d.events.length)add(review,'p','模型草稿没有通过校验，以下只列本人选录。')
+ if(!d.events.length){add(review,'p',d.invalid?'草稿未通过校验，未写入。':'这次没找到能单独说明判断的原话。可以继续聊，或点「更多工具」补记遗漏。');return}
+ add(review,'p','勾选你认可的想法。上图是最初的草稿，保存以这里的修改为准。')
+ const boxes=new Map(),fields={},reasons=new Map()
+ let summary
+ for(const e of d.events){
+  const card=add(review,'article'),label=add(card,'label'),mark=add(label,'input')
+  cards.set(e.id,card);card.tabIndex=-1
+  mark.type='checkbox';boxes.set(e.id,mark);add(label,'b',' '+e.caption)
+  if(e.type==='turn'){
+   add(card,'small','　发言 '+e.id.split('-').pop())
+   const context=add(card,'details');add(context,'summary','对照当时的完整对话')
+   add(context,'p','前文 · '+e.prompt);add(context,'p','你 · '+e.text)
+   const c=e.claims[0]
+   if(e.manual)add(card,'p',state.stages[c.stage||'unspecified']+' · '+c.why)
+   else{
+    add(card,'p',c.why)
+    const editor=add(card,'details');add(editor,'summary','改概念、理由或提示来源')
+    const labels=claimLabels(editor,c)
+    let pick=labels
+    if(state.can_relabel_node){
+     const node=add(add(editor,'label','对应概念 · 核对名称是否符合原话'),'select')
+     for(const [id,names] of Object.entries(state.concepts))node.add(new Option(names[0]+' · '+id,id,id===c.node,id===c.node))
+     pick={changed:()=>labels.changed()||node.value!==c.node,read:()=>({...labels.read(),node:node.value})}
+    }
+    const input=add(add(editor,'label','这段话体现了什么想法？按你的意思改写'),'textarea')
+    input.rows=3;input.value=c.why
+    reasons.set(e.id,{input,original:input.value.trim(),pick})
+    add(editor,'small','计划只说明想怎样做。已观察到的结果按本人陈述记录。概念不合适可改选，找不到匹配项可跳过。引文有误可在「更多工具」补记。')
+   }
+   if(e.manual){
+    const remove=add(card,'button','移除选录')
+    remove.onclick=()=>{if(confirm('移除这条本人选录？同次发言原有的模型条目将恢复显示，勾选和归纳编辑会重置。'))run('unselect',{turn:Number(e.id.split('-').pop())})}
+   }
+  }else{
+   summary={...e,card};add(card,'p','需先勾选发言 '+e.refs.map(id=>id.split('-').pop()).join('、')+'。可以修改以下归纳。')
+   for(const [key,title] of Object.entries({model:'对思路的推断 · 请核对',boundary:'尚未验证',reason:'为什么值得试',next:'下一步',test:'观察什么'})){
+    const input=add(add(card,'label',title),'textarea');input.value=e[key];fields[key]=input
+   }
+  }
+ }
+ const notice=add(review,'p');notice.setAttribute('role','status')
+ add(review,'small','保存勾选的完整发言、对应前文和解释。旧证据保留，旧建议失效。文件位置 '+path)
+ const save=add(add(review,'p'),'button','保存勾选内容并结束');save.className='primary';save.id='save'
+ const selection=()=>[...boxes.keys()].filter(id=>boxes.get(id).checked)
+ function check(){
+  if(summary){
+   const changed=summary.refs.some(id=>{
+    const r=reasons.get(id)
+    return r&&(r.input.value.trim()!==r.original||r.pick.changed())
+   })
+   summary.card.hidden=changed
+   notice.textContent=changed?'解释或分类已修改，依赖旧记录的归纳和建议不会保存。恢复原内容后可重新勾选。':''
+   const box=boxes.get(summary.id);box.disabled=changed||summary.refs.some(id=>!boxes.get(id).checked)
+   if(box.disabled)box.checked=false
+  }
+  save.disabled=!selection().length||selection().some(id=>reasons.has(id)&&!reasons.get(id).input.value.trim())||(summary&&boxes.get(summary.id).checked&&Object.values(fields).some(x=>!x.value.trim()))
+ }
+ review.oninput=check;check()
+ save.onclick=()=>{if(confirm('确认将勾选内容写入本机个人地图？'))run('save',{confirm:true,selected:selection(),labels:Object.fromEntries(selection().filter(id=>reasons.get(id)?.pick.changed()).map(id=>[id,reasons.get(id).pick.read()])),reasons:Object.fromEntries(selection().filter(id=>reasons.has(id)).map(id=>[id,reasons.get(id).input.value])),edits:Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value]))})}
+}
+// Archive data never enters chat state, model messages or feedback.
+let libraryVersion='', libraryBusy=false, libraryFocus
+function libraryNotice(text,error=false){
+ const out=$('libraryStatus')
+ out.textContent=text;out.dataset.error=String(error)
+}
+function openLibrary(){
+ if(!state||libraryBusy)return
+ libraryFocus=document.activeElement
+ $('conversation').hidden=$('openLibrary').hidden=true
+ $('library').hidden=false
+ $('closeLibrary').hidden=!!state.local_only
+ $('modelLabel').textContent='仅本机'
+ $('records').replaceChildren()
+ $('libraryTitle').focus()
+ libraryRequest('open')
+}
+$('openLibrary').onclick=openLibrary
+$('closeLibrary').onclick=()=>{
+ if(libraryBusy)return
+ $('library').hidden=$('closeLibrary').hidden=true
+ $('conversation').hidden=$('openLibrary').hidden=false
+ $('records').replaceChildren()
+ $('modelLabel').textContent='{{MODEL}}'
+ libraryVersion=''
+ const dest=libraryFocus?.isConnected?libraryFocus:$('openLibrary')
+ dest.focus()
+}
+async function libraryRequest(operation,params={},message=''){
+ if(libraryBusy)return
+ libraryBusy=true
+ $('records').inert=$('closeLibrary').disabled=true
+ libraryNotice(operation==='open'?'读取本机档案…':'正在核对本机地图…')
+ try{
+  const res=await fetch('/api',{method:'POST',headers:{'X-Session':token||'','Content-Type':'application/json'},
+    body:JSON.stringify({action:'library',operation,revision:libraryVersion,...params})})
+  if(!res.ok)throw Error(res.status===403?'请使用启动终端中的完整私密链接。':'无法完成操作。请检查本机服务并重新打开核对。')
+  if(operation==='download'&&res.headers.get('Content-Type').startsWith('text/html')){
+   const link=document.createElement('a')
+   link.href=URL.createObjectURL(await res.blob());link.download='我的知识地图.html';link.click()
+   setTimeout(()=>URL.revokeObjectURL(link.href),60000);libraryNotice('已生成当前地图的离线副本。');return
+  }
+  const data=await res.json()
+  if(data.error)throw Error(data.error)
+  renderLibrary(data);libraryVersion=data.revision
+  libraryNotice(message)
+  if(operation!=='open')$('libraryTitle').focus()
+ }catch(e){
+  libraryNotice(e instanceof TypeError?'本机连接中断。请重新读取地图，核对修改是否已生效。':e.message,true)
+  act($('libraryStatus'),'重新读取',()=>libraryRequest('open'))
+ }finally{
+  $('records').inert=$('closeLibrary').disabled=false
+  libraryBusy=false
+ }
+}
+function act(parent,text,fn,danger=false){
+ const b=add(parent,'button',text);b.type='button';b.className=danger?'warn compact':'compact';b.onclick=fn;return b
+}
+function writing(parent,title,value=''){
+ const t=add(add(parent,'label',title),'textarea')
+ t.value=value;t.rows=2;t.required=true;t.spellcheck=false;t.autocomplete='off'
+ return t
+}
+function panel(parent,label){
+ const box=add(parent,'details')
+ add(box,'summary',label);return box
+}
+function submitLocal(form,label,question,operation,payload,success){
+ const b=add(form,'button',label)
+ b.className='primary'
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(confirm(question))libraryRequest(operation,{...payload(),confirm:true},success)
+ }
+}
+function previousClaim(card,t,c,index){
+ const edit=panel(card,'更正这条记录')
+ edit.ontoggle=()=>{
+  if(!edit.open||edit.childElementCount>1)return
+  const f=add(edit,'form');f.className='line';f.autocomplete='off'
+  add(f,'small','原发言不可改写。可重新截取连续的一段，保留限定条件。')
+  add(f,'p',t.text)
+  const q=writing(f,'用作依据的原话',c.quote)
+  const concept=add(add(f,'label','对应概念'),'select')
+  for(const [id,names] of Object.entries(state.concepts))concept.add(new Option(names[0]+' · '+id,id,id===c.node,id===c.node))
+  const pick=claimLabels(f,c)
+  const why=writing(f,'这句话能说明什么？',c.why)
+  add(f,'small','猜想不能算独立依据。计划可体现推理，观察记录你的自述。')
+  const notice=add(f,'p');notice.setAttribute('role','status')
+  const warn='会重录这次发言，保留同次的其他条目。当前归纳和建议、依赖原编号的联系和预测会失效。历史仍留在本机。'
+  submitLocal(f,'保存更正',warn+'确认更正？','correct',()=>({
+   target:t.id,index,node:concept.value,quote:q.value,why:why.value,...pick.read()
+  }),'更正已生效。请用新记录核对地图。')
+  const check=()=>{
+   const valid=q.value.trim()&&t.text.includes(q.value)
+   const changed=pick.changed()||why.value.trim()!==c.why.trim()||q.value!==c.quote||concept.value!==c.node
+   f.querySelector('button').disabled=!changed||!valid||!why.value.trim()
+   notice.textContent=!valid?'请从原发言中截取连续的一段。':changed?warn:''
+  }
+  f.oninput=check;check()
+ }
+}
+function insightReview(parent,item,byRef){
+ const box=add(parent,'div');box.className='entry'
+ add(box,'h3',item.model);add(box,'p',item.boundary)
+ add(box,'p','下一步 · '+item.next);add(box,'p',item.reason+'\n'+item.test)
+ const original=panel(box,'核对这条归纳所用的发言')
+ for(const ref of item.refs)add(original,'blockquote',byRef.get(ref).text)
+ const edit=panel(box,'修改归纳和建议'),f=add(edit,'form');f.className='line'
+ const inputs={}
+ for(const [k,label] of Object.entries({model:'你怎样判断',boundary:'哪些还不确定',reason:'为什么值得试',next:'下一步',test:'看什么结果'}))
+  inputs[k]=writing(f,label,item[k])
+ submitLocal(f,'保存新归纳','保留原话和引用关系，替换这条归纳与建议？','revise',
+  ()=>({target:item.id,...Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value]))}),'已更新归纳与建议。')
+ act(box,'撤回这条归纳',()=>{
+  if(confirm('同时撤回这条建议。原话和联系仍保留，历史仍留在本机。'))libraryRequest('dismiss',{target:item.id,confirm:true},'已撤回归纳和建议，原话不变。')
+ },true)
+}
+function renderLibrary(data){
+ const root=$('records');root.replaceChildren()
+ act(root,'重新读取',()=>libraryRequest('open'))
+ if(!data.turns.length){
+  add(root,'h2','还没有保存的原话')
+  add(root,'p','在对话中点击「画出我的思路」，核对后再保存。');return
+ }
+ act(root,'打开完整知识地图',()=>viewAtlas(true)).className='primary'
+ act(root,'下载离线地图',()=>libraryRequest('download')).className='primary'
+ const refs=new Map(data.turns.map(t=>[t.id,t]))
+ for(const item of data.insights)insightReview(root,item,refs)
+ const choices=data.turns.flatMap(t=>t.claims.filter(c=>c.independent).map(c=>({t,c})))
+ add(root,'h2','跨次联系')
+ for(const link of data.connections){
+  add(root,'h3',link.relation);add(root,'p','适用边界 · '+link.boundary)
+  for(const a of link.anchors)add(root,'blockquote',refs.get(a.ref).claims.find(c=>c.node===a.node).quote)
+  act(root,'解除联系',()=>{
+   if(confirm('只解除联系，保留原话？'))libraryRequest('disconnect',{target:link.id,confirm:true},'已解除联系。')
+  },true)
+ }
+ if(new Set(choices.map(x=>x.t.scene)).size>1){
+  const f=add(panel(root,'对照两次发言，记录联系'),'form')
+  const pair=['第一条','另一情境'].map(label=>{
+   const pick=add(add(f,'label',label),'select'),quote=add(f,'blockquote')
+   return {pick,quote}
+  })
+  const [a,b]=pair.map(x=>x.pick)
+  const option=({c},i)=>new Option(state.concepts[c.node][0]+' · '+c.quote.slice(0,32),i)
+  choices.forEach((x,i)=>a.add(option(x,i)))
+  const reason=writing(f,'两次判断有哪些相通或改变的地方？'),limit=writing(f,'什么条件下不能沿用？')
+  function show(){
+   for(const {pick,quote} of pair){
+    const {t,c}=choices[Number(pick.value)]
+    quote.textContent=t.prompt+'\n你 · '+c.quote+'\n理由 · '+c.why
+   }
+   reason.value=limit.value=''
+  }
+  a.onchange=()=>{
+   b.replaceChildren()
+   choices.forEach((x,i)=>{if(x.t.scene!==choices[Number(a.value)].t.scene)b.add(option(x,i))})
+   show()
+  }
+  b.onchange=show;a.onchange()
+  submitLocal(f,'保存联系','确认来自两个不同处境，且不是重复同一题？','connect',()=>({
+   relation:reason.value,boundary:limit.value,anchors:pair.map(({pick})=>{
+    const {t,c}=choices[Number(pick.value)];return {ref:t.id,node:c.node}
+   })
+  }),'已保存联系。')
+ }else add(root,'small','等两个不同情境里都有自己提出的理由，就能把原话并排对照。')
+ add(root,'h2','保留的原话')
+ const search=add(root,'input');search.type='search';search.autocomplete='off';search.spellcheck=false
+ search.placeholder='搜概念、原话或判断理由';search.setAttribute('aria-label',search.placeholder)
+ const count=add(root,'small');count.setAttribute('role','status')
+ const list=add(root,'div')
+ for(const t of data.turns){
+  const card=add(list,'div');card.className='entry'
+  add(card,'small',t.scene+' · '+t.id);add(card,'p','当时 · '+t.prompt)
+  t.claims.forEach((c,i)=>{
+   add(card,'h3',state.concepts[c.node][0])
+   add(card,'small',state.kinds[c.kind]+' · '+state.stages[c.stage||'unspecified'])
+   add(card,'blockquote',c.quote);add(card,'p',c.why)
+   previousClaim(card,t,c,i)
+  })
+  act(card,'撤回这次发言',()=>{
+   if(confirm('撤回这次发言的全部条目？当前归纳、建议和依赖它的联系与预测会失效。本机历史与已下载副本仍保留。'))
+    libraryRequest('withdraw',{target:t.id,confirm:true},'已撤回，地图已更新。')
+  },true)
+ }
+ search.oninput=()=>{
+  const q=search.value.trim().toLowerCase()
+  let n=0
+  data.turns.forEach((t,i)=>{
+   const match=[t.text,...t.claims.flatMap(c=>[c.node,c.why,...state.concepts[c.node]])].some(s=>s.toLowerCase().includes(q))
+   list.children[i].hidden=!match
+   if(match)n++
+  })
+  count.textContent=n?'共 '+n+' 次发言，最近写入的在前。':'没有匹配记录，请换词或清空搜索。'
+ }
+ search.oninput()
+}
+async function viewAtlas(library){
+ const dialog=$('atlasView'),frame=dialog.querySelector('iframe')
+ const v=state.version
+ const payload=library?{action:'library',operation:'download',revision:libraryVersion}:{action:'download',version:v}
+ try{
+  const res=await fetch('/api',{method:'POST',headers:{'X-Session':token||'','Content-Type':'application/json'},body:JSON.stringify(payload)})
+  if(!res.ok||res.headers.get('Content-Type')?.includes('json'))throw Error()
+  const html=await res.text()
+  if(state.version!==v||library&&$('library').hidden)return
+  frame.srcdoc=html;dialog.showModal()
+ }catch{alert('地图没有打开，请重新读取本机地图。')}
+}
+$('closeAtlas').onclick=()=>$('atlasView').close()
+$('atlasView').onclose=()=>$('atlasView').querySelector('iframe').removeAttribute('srcdoc')
+let labSerial=0
+async function calculate(line){
+ const seq=++labSerial
+ const out=$('labResult')
+ $('labForm').hidden=false
+ $('labInput').value=line
+ try {
+  const res=await fetch('/api',{method:'POST',headers:{'X-Session':token||'','Content-Type':'application/json'},body:JSON.stringify({action:'lab',line})})
+  if(!res.ok)throw Error()
+  const {result}=await res.json()
+  if(seq!==labSerial)return
+  out.textContent=result
+  const options={
+   '量化':[['两个输入相等','1'],['第二个输入改为 5','5']],
+   '检索':[['取一句，容两句','1 2'],['取两句，容一句','2 1'],['取两句，容两句','2 2']],
+   '评分':[['第一题答 4','4'],['第一题答 04','04']]
+  }
+  const topic=line.split(/\s+/)[1]
+  $('variants').replaceChildren()
+  for(const [label,arg] of options[topic]||[]){
+   add($('variants'),'button',label).onclick=()=>calculate('/lab '+topic+' '+arg)
+  }
+ } catch {if(seq===labSerial)out.textContent='请检查命令和参数。输入 /lab 查看用法。'}
+}
+for(const [id,k] of [['labQuant','量化'],['labRetrieve','检索'],['labScore','评分']]){
+ $(id).onclick=()=>calculate('/lab '+k)
+}
+$('labForm').onsubmit=e=>{e.preventDefault();calculate($('labInput').value.trim())}
+function fillPrompt(text){
+ if($('line').value.trim()&&!confirm('替换输入框中还没发送的文字？'))return
+ $('line').value=text;$('line').focus();controls()
+}
+$('continueTopic').onclick=()=>fillPrompt('顺着我刚才的理由，换一个条件让我试着判断。')
+$('auditReason').onclick=()=>fillPrompt('请核对你刚才最关键的判断。哪一步有直接依据？给一个同样符合现有材料、却会改变结论的反例；如果原话说过头了，请直接改正，不要再出题。')
+$('explainTopic').onclick=()=>fillPrompt('先别出题，请用一个具体例子讲讲我刚才的判断能说明什么。')
+$('example').onclick=()=>{$('line').value='请带我探索我对大模型评测的理解。从具体例子开始，根据我的理由继续。';$('line').focus();controls()}
+$('composer').oninput=controls
+function isLab(){return /^\/lab(?:\s|$)/.test($('line').value.trim())}
+$('composer').onsubmit=e=>{
+ e.preventDefault()
+ if($('send').disabled)return
+ if(isLab()){
+  $('experiment').open=true
+  calculate($('line').value.trim())
+  $('line').value='';controls();return
+ }
+ run('chat',{text:$('line').value})
+}
+$('draft').onclick=()=>run('draft',{practice:$('practice').checked})
+$('undo').onclick=()=>run('undo')
+$('clear').onclick=()=>{if(confirm('清空对话与草稿并停止重试？已发送内容无法收回，已保存地图不受影响。'))run('clear')}
+run('state')
+</script></html>

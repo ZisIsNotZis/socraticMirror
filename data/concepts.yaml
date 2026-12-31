@@ -1838,6 +1838,7 @@
   - RM
   cluster: posttraining_alignment
   importance: high
+  review_executor: independent
   source:
     type: paper
     ref: https://arxiv.org/abs/2203.02155
