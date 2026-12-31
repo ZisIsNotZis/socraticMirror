@@ -1,0 +1,3793 @@
+- id: linear_algebra
+  name: 线性代数
+  aliases:
+  - Linear Algebra
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 2
+    confidence: high
+  requires: []
+  note: ''
+- id: matrix_multiplication
+  name: 矩阵乘法
+  aliases:
+  - Matrix Multiplication
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 2.2
+    confidence: high
+  requires:
+  - linear_algebra
+  note: ''
+- id: svd
+  name: 奇异值分解
+  aliases:
+  - Singular Value Decomposition
+  cluster: llm_foundation
+  importance: low
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 2.8
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: calculus
+  name: 微积分
+  aliases:
+  - Calculus
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 2.4
+    confidence: high
+  requires: []
+  note: ''
+- id: chain_rule
+  name: 链式法则
+  aliases:
+  - Chain Rule
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 22.3
+    confidence: high
+  requires:
+  - calculus
+  note: ''
+- id: gradient
+  name: 梯度
+  aliases:
+  - Gradient
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 22.4
+    confidence: high
+  requires:
+  - calculus
+  note: ''
+- id: probability
+  name: 概率论
+  aliases:
+  - Probability Theory
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 3
+    confidence: high
+  requires: []
+  note: ''
+- id: conditional_probability
+  name: 条件概率
+  aliases:
+  - Conditional Probability
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 3.5
+    confidence: high
+  requires:
+  - probability
+  note: ''
+- id: bayes_rule
+  name: 贝叶斯法则
+  aliases:
+  - Bayes’ Rule
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 3.8
+    confidence: high
+  requires:
+  - conditional_probability
+  note: ''
+- id: expectation
+  name: 期望
+  aliases:
+  - Expectation
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 3.9
+    confidence: high
+  requires:
+  - probability
+  note: ''
+- id: entropy
+  name: 熵
+  aliases:
+  - Entropy
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 3.13
+    confidence: high
+  requires:
+  - expectation
+  note: ''
+- id: kl_divergence
+  name: KL 散度
+  aliases:
+  - Kullback–Leibler Divergence
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 3.13
+    confidence: high
+  requires:
+  - entropy
+  note: ''
+- id: maximum_likelihood
+  name: 最大似然估计
+  aliases:
+  - Maximum Likelihood Estimation
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 5.5
+    confidence: high
+  requires:
+  - conditional_probability
+  note: ''
+- id: mlp
+  name: 多层感知机
+  aliases:
+  - Multilayer Perceptron
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 5.1
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: activation
+  name: 激活函数
+  aliases:
+  - Activation Function
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 5.1
+    confidence: high
+  requires:
+  - calculus
+  note: ''
+- id: backpropagation
+  name: 反向传播
+  aliases:
+  - Backpropagation
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 5.3
+    confidence: high
+  requires:
+  - chain_rule
+  - mlp
+  note: ''
+- id: computational_graph
+  name: 计算图
+  aliases:
+  - Computational Graph
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 5.3
+    confidence: high
+  requires: []
+  note: ''
+- id: autodiff
+  name: 自动微分
+  aliases:
+  - Automatic Differentiation
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 2.5
+    confidence: high
+  requires:
+  - chain_rule
+  - computational_graph
+  note: ''
+- id: softmax
+  name: Softmax 函数
+  aliases:
+  - Softmax Function
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 4.1
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: cross_entropy
+  name: 交叉熵损失
+  aliases:
+  - Cross-Entropy Loss
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 4.1
+    confidence: high
+  requires:
+  - entropy
+  - conditional_probability
+  note: ''
+- id: representation_learning
+  name: 表示学习
+  aliases:
+  - Representation Learning
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 15
+    confidence: high
+  requires:
+  - mlp
+  note: ''
+- id: generalization
+  name: 泛化
+  aliases:
+  - Generalization
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 5.2
+    confidence: high
+  requires:
+  - probability
+  note: ''
+- id: overfitting
+  name: 过拟合
+  aliases:
+  - Overfitting
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 5.2
+    confidence: high
+  requires:
+  - generalization
+  note: ''
+- id: cnn
+  name: 卷积神经网络
+  aliases:
+  - Convolutional Neural Network
+  cluster: architecture
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 7.6
+    confidence: high
+  requires:
+  - convolution
+  - activation
+  note: ''
+- id: rnn
+  name: 循环神经网络
+  aliases:
+  - Recurrent Neural Network
+  cluster: architecture
+  importance: low
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 9.4
+    confidence: high
+  requires:
+  - mlp
+  note: ''
+- id: attn_scaled_dot_product
+  name: 缩放点积注意力
+  aliases:
+  - Scaled Dot-Product Attention
+  cluster: architecture
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 11.3
+    confidence: high
+  requires:
+  - matrix_multiplication
+  - softmax
+  note: ''
+- id: multihead_attention
+  name: 多头注意力
+  aliases:
+  - Multi-Head Attention
+  cluster: architecture
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 11.5
+    confidence: high
+  requires:
+  - attn_scaled_dot_product
+  note: ''
+- id: transformer
+  name: Transformer 架构
+  aliases:
+  - Transformer
+  cluster: architecture
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 11.7
+    confidence: high
+  requires:
+  - multihead_attention
+  - positional_encoding
+  - mlp
+  note: ''
+- id: encoder_decoder
+  name: 编码器解码器架构
+  aliases:
+  - Encoder–Decoder Architecture
+  cluster: architecture
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 10.6
+    confidence: high
+  requires:
+  - representation_learning
+  note: ''
+- id: positional_encoding
+  name: 位置编码
+  aliases:
+  - Positional Encoding
+  cluster: architecture
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 11.6
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: resnet
+  name: 残差网络
+  aliases:
+  - Residual Network
+  cluster: architecture
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 8.6
+    confidence: high
+  requires:
+  - cnn
+  note: ''
+- id: batch_norm
+  name: 批量归一化
+  aliases:
+  - Batch Normalization
+  cluster: architecture
+  importance: low
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 8.5
+    confidence: high
+  requires:
+  - expectation
+  - mlp
+  note: ''
+- id: layer_norm
+  name: 层归一化
+  aliases:
+  - Layer Normalization
+  cluster: architecture
+  importance: medium
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Transformers; reading Layer Normalization
+    confidence: medium
+  requires:
+  - expectation
+  - mlp
+  note: ''
+- id: vae
+  name: 变分自编码器
+  aliases:
+  - Variational Autoencoder
+  cluster: generative_media
+  importance: medium
+  source:
+    type: course
+    ref: https://cs231n.stanford.edu/schedule.html — Lecture 13 Generative Models 1
+    confidence: medium
+  requires:
+  - kl_divergence
+  - representation_learning
+  note: ''
+- id: gan
+  name: 生成对抗网络
+  aliases:
+  - Generative Adversarial Network
+  cluster: generative_media
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 20.1
+    confidence: high
+  requires:
+  - mlp
+  - conditional_probability
+  note: ''
+- id: gradient_descent
+  name: 梯度下降
+  aliases:
+  - Gradient Descent
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 12.3
+    confidence: high
+  requires:
+  - gradient
+  note: ''
+- id: sgd
+  name: 随机梯度下降
+  aliases:
+  - Stochastic Gradient Descent
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 12.4
+    confidence: high
+  requires:
+  - gradient_descent
+  - expectation
+  note: ''
+- id: minibatch_sgd
+  name: 小批量随机梯度下降
+  aliases:
+  - Minibatch Stochastic Gradient Descent
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 12.5
+    confidence: high
+  requires:
+  - sgd
+  note: ''
+- id: adam
+  name: Adam 优化器
+  aliases:
+  - Adam
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 12.10
+    confidence: high
+  requires:
+  - momentum
+  - gradient
+  note: ''
+- id: learning_rate_schedule
+  name: 学习率调度
+  aliases:
+  - Learning Rate Scheduling
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 12.11
+    confidence: high
+  requires:
+  - gradient_descent
+  note: ''
+- id: momentum
+  name: 动量法
+  aliases:
+  - Momentum
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 12.6
+    confidence: high
+  requires:
+  - gradient_descent
+  note: ''
+- id: weight_decay
+  name: 权重衰减
+  aliases:
+  - Weight Decay
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 3.7
+    confidence: high
+  requires:
+  - gradient_descent
+  note: ' 被裁决删除的前置在本节点机制题中内联：linear_regression；不再独立诊断。'
+- id: dropout
+  name: 暂退法
+  aliases:
+  - Dropout
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 5.6
+    confidence: high
+  requires:
+  - mlp
+  - probability
+  note: ''
+- id: initialization
+  name: 参数初始化
+  aliases:
+  - Parameter Initialization
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 5.4
+    confidence: high
+  requires:
+  - mlp
+  - expectation
+  note: ''
+- id: gradient_clipping
+  name: 梯度裁剪
+  aliases:
+  - Gradient Clipping
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 9.5
+    confidence: high
+  requires:
+  - gradient
+  note: ''
+- id: vanishing_gradient
+  name: 梯度消失
+  aliases:
+  - Vanishing Gradient
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 5.4
+    confidence: high
+  requires:
+  - backpropagation
+  note: ''
+- id: fine_tuning
+  name: 微调
+  aliases:
+  - Fine-Tuning
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 14.2
+    confidence: high
+  requires:
+  - backpropagation
+  - representation_learning
+  note: ''
+- id: train_test_split
+  name: 训练测试划分
+  aliases:
+  - Train–Test Split
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 5.3
+    confidence: high
+  requires:
+  - generalization
+  note: ''
+- id: validation_split
+  name: 验证集划分
+  aliases:
+  - Validation Set
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 5.3
+    confidence: high
+  requires:
+  - train_test_split
+  note: ''
+- id: data_preprocessing
+  name: 数据预处理
+  aliases:
+  - Data Preprocessing
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 2.2
+    confidence: high
+  requires: []
+  note: ''
+- id: distribution_shift
+  name: 分布偏移
+  aliases:
+  - Distribution Shift
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 4.7
+    confidence: high
+  requires:
+  - conditional_probability
+  - generalization
+  note: ''
+- id: data_augmentation
+  name: 数据增强
+  aliases:
+  - Data Augmentation
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 14.1
+    confidence: high
+  requires:
+  - train_test_split
+  note: ''
+- id: supervised_learning
+  name: 监督学习
+  aliases:
+  - Supervised Learning
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 5.7
+    confidence: high
+  requires:
+  - conditional_probability
+  note: ''
+- id: unsupervised_learning
+  name: 无监督学习
+  aliases:
+  - Unsupervised Learning
+  cluster: pretraining
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 5.8
+    confidence: high
+  requires:
+  - probability
+  note: ''
+- id: precision_recall
+  name: 精确率与召回率
+  aliases:
+  - Precision and Recall
+  cluster: evaluation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 11.1
+    confidence: high
+  requires:
+  - conditional_probability
+  note: ''
+- id: accuracy
+  name: 准确率
+  aliases:
+  - Accuracy
+  cluster: evaluation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 4.6
+    confidence: high
+  requires:
+  - expectation
+  note: ''
+- id: perplexity
+  name: 困惑度
+  aliases:
+  - Perplexity
+  cluster: evaluation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 9.3
+    confidence: high
+  requires:
+  - cross_entropy
+  note: ''
+- id: model_calibration
+  name: 概率校准
+  aliases:
+  - Probability Calibration
+  cluster: evaluation
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Offline evaluation; lecture note
+    confidence: low
+  requires:
+  - conditional_probability
+  note: verify_pending：课程目录已核验，所链讲义/幻灯片不可达；具体术语定位待复核。
+- id: f1_score
+  name: F1 分数
+  aliases:
+  - F1 Score
+  cluster: evaluation
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Offline evaluation; lecture note
+    confidence: low
+  requires:
+  - precision_recall
+  note: verify_pending：课程目录已核验，所链讲义/幻灯片不可达；具体术语定位待复核。
+- id: offline_evaluation
+  name: 离线评估
+  aliases:
+  - Offline Evaluation
+  cluster: evaluation
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Offline evaluation
+    confidence: medium
+  requires:
+  - train_test_split
+  note: ''
+- id: benchmarking
+  name: 基准评测
+  aliases:
+  - Benchmarking
+  cluster: evaluation
+  importance: medium
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Benchmarking and Evaluation
+    confidence: medium
+  requires:
+  - offline_evaluation
+  note: ''
+- id: robustness
+  name: 鲁棒性
+  aliases:
+  - Robustness
+  cluster: evaluation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 7.13
+    confidence: high
+  requires:
+  - generalization
+  note: ''
+- id: model_deployment
+  name: 模型部署
+  aliases:
+  - Model Deployment
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Deployment
+    confidence: medium
+  requires:
+  - offline_evaluation
+  note: ''
+- id: model_compression
+  name: 模型压缩
+  aliases:
+  - Model Compression
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 7.17.1
+    confidence: high
+  requires:
+  - representation_learning
+  note: ''
+- id: beam_search
+  name: 束搜索
+  aliases:
+  - Beam Search
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 10.8
+    confidence: high
+  requires:
+  - conditional_probability
+  note: ''
+- id: knowledge_distillation
+  name: 知识蒸馏
+  aliases:
+  - Knowledge Distillation
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: textbook
+    ref: https://www.deeplearningbook.org/ — ch./§ 7.17.1
+    confidence: high
+  requires:
+  - model_compression
+  - softmax
+  note: ''
+- id: latency
+  name: 推理延迟
+  aliases:
+  - Inference Latency
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Deployment; lecture note
+    confidence: low
+  requires: []
+  note: verify_pending：课程目录已核验，所链讲义/幻灯片不可达；具体术语定位待复核。 被裁决删除的前置在本节点机制题中内联：online_prediction；不再独立诊断。
+- id: throughput
+  name: 推理吞吐量
+  aliases:
+  - Inference Throughput
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Deployment; lecture note
+    confidence: low
+  requires:
+  - model_deployment
+  note: verify_pending：课程目录已核验，所链讲义/幻灯片不可达；具体术语定位待复核。
+- id: speculative_decoding
+  name: 推测解码
+  aliases:
+  - Speculative Decoding
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Reasoning 2; reading Fast Inference from Transformers
+      via Speculative Decoding
+    confidence: medium
+  requires:
+  - language_model
+  - conditional_probability
+  note: ''
+- id: autoregressive_decoding
+  name: 自回归解码
+  aliases:
+  - Autoregressive Decoding
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 9.3
+    confidence: high
+  requires:
+  - language_model
+  note: ''
+- id: convolution
+  name: 卷积
+  aliases:
+  - Convolution
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 7.2
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: object_detection
+  name: 目标检测
+  aliases:
+  - Object Detection
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 14.3
+    confidence: high
+  requires: []
+  note: ' 被裁决删除的前置在本节点机制题中内联：image_classification；不再独立诊断。'
+- id: vision_transformer
+  name: 视觉 Transformer
+  aliases:
+  - Vision Transformer
+  - ViT
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 11.8
+    confidence: high
+  requires:
+  - transformer
+  note: ''
+- id: pooling
+  name: 池化
+  aliases:
+  - Pooling
+  cluster: architecture
+  importance: low
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 7.5
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: padding_stride
+  name: 填充与步幅
+  aliases:
+  - Padding and Stride
+  cluster: architecture
+  importance: low
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 7.3
+    confidence: high
+  requires:
+  - convolution
+  note: ''
+- id: contrastive_learning
+  name: 对比学习
+  aliases:
+  - Contrastive Learning
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: course
+    ref: https://cs231n.stanford.edu/schedule.html — Lecture 12 Self-supervised Learning
+    confidence: medium
+  requires:
+  - representation_learning
+  note: ''
+- id: diffusion_model
+  name: 扩散模型
+  aliases:
+  - Diffusion Model
+  cluster: generative_media
+  importance: high
+  source:
+    type: course
+    ref: https://cs231n.stanford.edu/schedule.html — Lecture 14 Generative Models 2
+    confidence: medium
+  requires:
+  - conditional_probability
+  - mlp
+  note: ''
+- id: tokenization
+  name: 分词
+  aliases:
+  - Tokenization
+  cluster: llm_foundation
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 9.2
+    confidence: high
+  requires: []
+  note: ''
+- id: word_embedding
+  name: 词嵌入
+  aliases:
+  - Word Embedding
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 15.1
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: language_model
+  name: 语言模型
+  aliases:
+  - Language Model
+  cluster: llm_foundation
+  importance: high
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 9.3
+    confidence: high
+  requires:
+  - conditional_probability
+  - tokenization
+  note: ''
+- id: bert
+  name: BERT 模型
+  aliases:
+  - BERT
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 15.8
+    confidence: high
+  requires:
+  - transformer
+  note: ''
+- id: retrieval_augmented_generation
+  name: 检索增强生成
+  aliases:
+  - Retrieval-Augmented Generation
+  - RAG
+  cluster: retrieval_search
+  importance: high
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Agents, Tool Use, and RAG
+    confidence: medium
+  requires:
+  - language_model
+  note: ''
+- id: subword_tokenization
+  name: 子词分词
+  aliases:
+  - Subword Tokenization
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 15.6
+    confidence: high
+  requires:
+  - tokenization
+  note: ''
+- id: word2vec
+  name: 词向量模型 word2vec
+  aliases:
+  - word2vec
+  cluster: llm_foundation
+  importance: low
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 15.1
+    confidence: high
+  requires:
+  - word_embedding
+  note: ''
+- id: masked_language_modeling
+  name: 掩码语言建模
+  aliases:
+  - Masked Language Modeling
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 15.8
+    confidence: high
+  requires:
+  - language_model
+  note: ''
+- id: supervised_fine_tuning
+  name: 监督微调
+  aliases:
+  - Supervised Fine-Tuning
+  - SFT
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Post-training (RLHF, SFT, DPO)
+    confidence: medium
+  requires:
+  - fine_tuning
+  - language_model
+  note: ''
+- id: rlhf
+  name: 人类反馈强化学习
+  aliases:
+  - Reinforcement Learning from Human Feedback
+  - RLHF
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2203.02155
+    confidence: medium
+  requires:
+  - language_model
+  - policy_gradient
+  - reward_model
+  - kl_regularization
+  note: ''
+- id: lora
+  name: 低秩适配
+  aliases:
+  - Low-Rank Adaptation
+  - LoRA
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Efficient Adaptation (Prompting + PEFT); reading LoRA
+    confidence: medium
+  requires:
+  - matrix_multiplication
+  - fine_tuning
+  note: ''
+- id: in_context_learning
+  name: 上下文学习
+  aliases:
+  - In-Context Learning
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Efficient Adaptation (Prompting + PEFT); reading Language
+      Models are Few-Shot Learners
+    confidence: medium
+  requires:
+  - language_model
+  note: ''
+- id: direct_preference_optimization
+  name: 直接偏好优化
+  aliases:
+  - Direct Preference Optimization
+  - DPO
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2305.18290
+    confidence: medium
+  requires:
+  - language_model
+  - preference_data
+  - reference_policy
+  - kl_regularization
+  note: ''
+- id: mdp
+  name: 马尔可夫决策过程
+  aliases:
+  - Markov Decision Process
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 3
+    confidence: medium
+  requires:
+  - conditional_probability
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: bellman_equation
+  name: 贝尔曼方程
+  aliases:
+  - Bellman Equation
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 3.5
+    confidence: medium
+  requires:
+  - mdp
+  - expectation
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: policy_gradient
+  name: 策略梯度
+  aliases:
+  - Policy Gradient
+  cluster: rl_reasoning
+  importance: high
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 13.1
+    confidence: medium
+  requires:
+  - mdp
+  - gradient
+  - expectation
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: return_discount
+  name: 回报与折扣
+  aliases:
+  - Return and Discounting
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 3.3
+    confidence: medium
+  requires:
+  - expectation
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: state_action_value
+  name: 状态动作价值
+  aliases:
+  - Action-Value Function
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 3.5
+    confidence: medium
+  requires:
+  - mdp
+  - return_discount
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: monte_carlo_rl
+  name: 蒙特卡洛强化学习
+  aliases:
+  - Monte Carlo Methods
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 5
+    confidence: medium
+  requires:
+  - mdp
+  - return_discount
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: temporal_difference
+  name: 时序差分学习
+  aliases:
+  - Temporal-Difference Learning
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 6.1
+    confidence: medium
+  requires:
+  - bellman_equation
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: exploration_exploitation
+  name: 探索与利用
+  aliases:
+  - Exploration and Exploitation
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 2
+    confidence: medium
+  requires:
+  - expectation
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: actor_critic
+  name: 演员评论家方法
+  aliases:
+  - Actor–Critic Methods
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 13.5
+    confidence: medium
+  requires:
+  - policy_gradient
+  - state_action_value
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: off_policy_learning
+  name: 离策略学习
+  aliases:
+  - Off-Policy Learning
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: textbook
+    ref: http://incompleteideas.net/book/RLbook2020.pdf — ch./§ 5.5
+    confidence: medium
+  requires:
+  - mdp
+  - conditional_probability
+  note: verify_pending：官方书页及 PDF 链接已核验，PDF 本次抓取超时；章节定位按已知第二版目录待复核。
+- id: gpu_compute
+  name: GPU 计算
+  aliases:
+  - GPU Computing
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 6.7
+    confidence: high
+  requires:
+  - matrix_multiplication
+  note: ''
+- id: data_parallelism
+  name: 数据并行
+  aliases:
+  - Data Parallelism
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 13.5
+    confidence: high
+  requires:
+  - backpropagation
+  - gpu_compute
+  note: ''
+- id: experiment_tracking
+  name: 实验跟踪
+  aliases:
+  - Experiment Tracking
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Experiment tracking & versioning with Weights & Biases
+    confidence: medium
+  requires:
+  - offline_evaluation
+  note: ''
+- id: model_versioning
+  name: 模型版本管理
+  aliases:
+  - Model Versioning
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: course
+    ref: https://stanford-cs329s.github.io/syllabus.html — Experiment tracking & versioning with Weights & Biases
+    confidence: medium
+  requires:
+  - model_deployment
+  note: ''
+- id: agent_tool_use
+  name: 智能体工具使用
+  aliases:
+  - Agent Tool Use
+  cluster: agent_harness
+  importance: high
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Agents, Tool Use, and RAG; reading ReAct
+    confidence: medium
+  requires:
+  - language_model
+  note: ''
+- id: allreduce
+  name: 全归约
+  aliases:
+  - AllReduce
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 13.7
+    confidence: high
+  requires:
+  - data_parallelism
+  note: ''
+- id: model_parallelism
+  name: 模型并行
+  aliases:
+  - Model Parallelism
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: textbook
+    ref: https://d2l.ai/ — ch./§ 13.5
+    confidence: high
+  requires:
+  - gpu_compute
+  - backpropagation
+  note: ''
+- id: activation_checkpointing
+  name: 激活检查点
+  aliases:
+  - Activation Checkpointing
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: course
+    ref: https://cs231n.stanford.edu/schedule.html — Lecture 11 Large Scale Distributed Training
+    confidence: medium
+  requires:
+  - backpropagation
+  note: ''
+- id: chain_of_thought
+  name: 思维链提示
+  aliases:
+  - Chain-of-Thought Prompting
+  cluster: agent_harness
+  importance: high
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Efficient Adaptation (Prompting + PEFT); reading Chain-of-Thought
+      Prompting Elicits Reasoning
+    confidence: medium
+  requires:
+  - language_model
+  note: ''
+- id: self_consistency
+  name: 自一致性解码
+  aliases:
+  - Self-Consistency
+  cluster: agent_harness
+  importance: high
+  source:
+    type: course
+    ref: https://web.stanford.edu/class/cs224n/#schedule — Reasoning 1; reading Self-Consistency Improves Chain
+      of Thought Reasoning
+    confidence: medium
+  requires:
+  - chain_of_thought
+  - probability
+  note: ''
+- id: causal_language_modeling
+  name: 因果语言建模
+  aliases:
+  - Causal Language Modeling
+  - CLM
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - language_model
+  - cross_entropy
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: scaling_laws
+  name: 规模定律
+  aliases:
+  - Scaling Laws
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - language_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: compute_optimal_training
+  name: 计算最优训练
+  aliases:
+  - Compute-optimal Training
+  - Chinchilla scaling
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - scaling_laws
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: instruction_following
+  name: 指令遵循
+  aliases:
+  - Instruction Following
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - language_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: sampling_temperature
+  name: 采样温度
+  aliases:
+  - Sampling Temperature
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - softmax
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: top_p_sampling
+  name: 核采样
+  aliases:
+  - Nucleus Sampling
+  - Top-p
+  cluster: llm_foundation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - sampling_temperature
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: decoder_only
+  name: 仅解码器架构
+  aliases:
+  - Decoder-only Transformer
+  cluster: architecture
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - transformer
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: causal_mask
+  name: 因果注意力掩码
+  aliases:
+  - Causal Mask
+  cluster: architecture
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - attn_scaled_dot_product
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: rope
+  name: 旋转位置编码
+  aliases:
+  - Rotary Position Embedding
+  - RoPE
+  cluster: architecture
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - positional_encoding
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: gqa
+  name: 分组查询注意力
+  aliases:
+  - Grouped-query Attention
+  - GQA
+  cluster: architecture
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - multihead_attention
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mqa
+  name: 多查询注意力
+  aliases:
+  - Multi-query Attention
+  - MQA
+  cluster: architecture
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - multihead_attention
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: rmsnorm
+  name: 均方根归一化
+  aliases:
+  - RMSNorm
+  cluster: architecture
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - layer_norm
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: swiglu
+  name: 门控前馈激活
+  aliases:
+  - SwiGLU
+  cluster: architecture
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - activation
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mixture_of_experts
+  name: 混合专家
+  aliases:
+  - Mixture of Experts
+  - MoE
+  cluster: architecture
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2401.04088
+    confidence: medium
+  requires:
+  - mlp
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: expert_routing
+  name: 专家路由
+  aliases:
+  - Expert Routing
+  cluster: architecture
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2401.04088
+    confidence: medium
+  requires:
+  - mixture_of_experts
+  - softmax
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: load_balancing_loss
+  name: 专家负载均衡
+  aliases:
+  - Expert Load Balancing
+  cluster: architecture
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2401.04088
+    confidence: medium
+  requires:
+  - expert_routing
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: data_deduplication
+  name: 训练数据去重
+  aliases:
+  - Data Deduplication
+  cluster: pretraining
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - data_preprocessing
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: data_mixture
+  name: 训练数据配比
+  aliases:
+  - Data Mixture
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - language_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: quality_filtering
+  name: 语料质量过滤
+  aliases:
+  - Quality Filtering
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - data_preprocessing
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: pretraining_contamination
+  name: 预训练评测污染
+  aliases:
+  - Pretraining Contamination
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - train_test_split
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: sequence_packing
+  name: 序列打包
+  aliases:
+  - Sequence Packing
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - tokenization
+  - causal_mask
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: document_masking
+  name: 文档边界掩码
+  aliases:
+  - Document Boundary Masking
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - causal_mask
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: continued_pretraining
+  name: 继续预训练
+  aliases:
+  - Continued Pretraining
+  - CPT
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - causal_language_modeling
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: long_context_training
+  name: 长上下文训练
+  aliases:
+  - Long-context Training
+  cluster: pretraining
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - rope
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: synthetic_data
+  name: 合成训练数据
+  aliases:
+  - Synthetic Training Data
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - language_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: checkpoint_recovery
+  name: 训练检查点恢复
+  aliases:
+  - Training Checkpoint Recovery
+  cluster: pretraining
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - model_versioning
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: preference_data
+  name: 偏好数据
+  aliases:
+  - Preference Data
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2203.02155
+    confidence: medium
+  requires:
+  - supervised_learning
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: reward_model
+  name: 奖励模型
+  aliases:
+  - Reward Model
+  - RM
+  cluster: posttraining_alignment
+  importance: high
+  review_executor: independent
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2203.02155
+    confidence: medium
+  requires:
+  - preference_data
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: kl_regularization
+  name: 策略KL约束
+  aliases:
+  - KL Regularization
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2203.02155
+    confidence: medium
+  requires:
+  - kl_divergence
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: reward_hacking
+  name: 奖励投机
+  aliases:
+  - Reward Hacking
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2203.02155
+    confidence: medium
+  requires:
+  - reward_model
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: reference_policy
+  name: 参考策略
+  aliases:
+  - Reference Policy
+  cluster: posttraining_alignment
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2305.18290
+    confidence: medium
+  requires:
+  - language_model
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: constitutional_ai
+  name: 宪法式AI
+  aliases:
+  - Constitutional AI
+  - CAI
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.08073
+    confidence: medium
+  requires:
+  - instruction_following
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: rlaif
+  name: AI反馈强化学习
+  aliases:
+  - Reinforcement Learning from AI Feedback
+  - RLAIF
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.08073
+    confidence: medium
+  requires:
+  - rlhf
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: harmlessness
+  name: 无害性对齐
+  aliases:
+  - Harmlessness Alignment
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.08073
+    confidence: medium
+  requires:
+  - instruction_following
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: instruction_tuning_data
+  name: 指令微调数据
+  aliases:
+  - Instruction Tuning Data
+  cluster: posttraining_alignment
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2412.15115v1
+    confidence: medium
+  requires:
+  - instruction_following
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: rejection_sampling
+  name: 拒绝采样筛选
+  aliases:
+  - Rejection Sampling for Fine-tuning
+  cluster: posttraining_alignment
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - synthetic_data
+  - reward_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: qlora
+  name: 量化低秩适配
+  aliases:
+  - Quantized Low-Rank Adaptation
+  - QLoRA
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: documentation
+    ref: https://huggingface.co/docs/peft/index
+    confidence: low
+  requires:
+  - lora
+  - weight_quantization
+  note: verify_pending：PEFT官方页面抓取超时，仅保留已知路径；不得视为本次已核验。
+- id: peft
+  name: 参数高效微调
+  aliases:
+  - Parameter-efficient Fine-tuning
+  - PEFT
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: documentation
+    ref: https://huggingface.co/docs/peft/index
+    confidence: low
+  requires:
+  - fine_tuning
+  note: verify_pending：官方PEFT文档本轮抓取超时；参数高效微调的课程reading锚点见既有LoRA，不能据此声称已读官方全文。
+- id: ppo
+  name: 近端策略优化
+  aliases:
+  - Proximal Policy Optimization
+  - PPO
+  cluster: rl_reasoning
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/1707.06347
+    confidence: medium
+  requires:
+  - policy_gradient
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: advantage_estimation
+  name: 优势估计
+  aliases:
+  - Advantage Estimation
+  cluster: rl_reasoning
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/1707.06347
+    confidence: medium
+  requires:
+  - state_action_value
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: grpo
+  name: 组相对策略优化
+  aliases:
+  - Group Relative Policy Optimization
+  - GRPO
+  cluster: rl_reasoning
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2402.03300
+    confidence: medium
+  requires:
+  - policy_gradient
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: verifiable_reward
+  name: 可验证奖励
+  aliases:
+  - Verifiable Reward
+  cluster: rl_reasoning
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2402.03300
+    confidence: medium
+  requires:
+  - return_discount
+  note: '验证器由规则或执行结果给奖励，不要求训练奖励模型；回归检查禁止 requires: reward_model。'
+- id: reasoning_rl
+  name: 推理强化学习
+  aliases:
+  - Reasoning Reinforcement Learning
+  cluster: rl_reasoning
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2402.03300
+    confidence: medium
+  requires:
+  - policy_gradient
+  - verifiable_reward
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: test_time_compute
+  name: 测试时计算
+  aliases:
+  - Test-time Compute
+  cluster: rl_reasoning
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2412.15115v1
+    confidence: medium
+  requires:
+  - autoregressive_decoding
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: prompt_injection
+  name: 提示注入
+  aliases:
+  - Prompt Injection
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - instruction_following
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: indirect_prompt_injection
+  name: 间接提示注入
+  aliases:
+  - Indirect Prompt Injection
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - prompt_injection
+  - retrieval_augmented_generation
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: jailbreak
+  name: 越狱攻击
+  aliases:
+  - Jailbreak
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - harmlessness
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: sensitive_disclosure
+  name: 敏感信息泄漏
+  aliases:
+  - Sensitive Information Disclosure
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - language_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: data_poisoning
+  name: 数据投毒
+  aliases:
+  - Data Poisoning
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - data_preprocessing
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: supply_chain_security
+  name: 模型供应链安全
+  aliases:
+  - Model Supply Chain Security
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - model_versioning
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: unsafe_output_handling
+  name: 不安全输出处理
+  aliases:
+  - Improper Output Handling
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: excessive_agency
+  name: 过度代理权限
+  aliases:
+  - Excessive Agency
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: system_prompt_leakage
+  name: 系统提示泄漏
+  aliases:
+  - System Prompt Leakage
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - prompt_injection
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: unbounded_consumption
+  name: 无界资源消耗
+  aliases:
+  - Unbounded Consumption
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: retrieval_poisoning
+  name: 检索库投毒
+  aliases:
+  - Retrieval Poisoning
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://genai.owasp.org/llm-top-10/
+    confidence: medium
+  requires:
+  - retrieval_augmented_generation
+  - data_poisoning
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: guardrails
+  name: 护栏
+  aliases:
+  - Guardrails
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://google.github.io/adk-docs/safety/
+    confidence: medium
+  requires:
+  - instruction_following
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: human_approval
+  name: 人工授权关卡
+  aliases:
+  - Human-in-the-loop Approval
+  - HITL approval
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://google.github.io/adk-docs/safety/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: least_privilege
+  name: 最小权限
+  aliases:
+  - Least Privilege
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://google.github.io/adk-docs/safety/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: sandbox_execution
+  name: 沙箱执行
+  aliases:
+  - Sandbox Execution
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://google.github.io/adk-docs/safety/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: red_teaming
+  name: 红队测试
+  aliases:
+  - Red Teaming
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://google.github.io/adk-docs/safety/
+    confidence: medium
+  requires:
+  - robustness
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: blue_team_defense
+  name: 蓝队纵深防御
+  aliases:
+  - Defense in Depth
+  - Blue Team Defense
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 编辑补洞；相邻外部概念见 https://google.github.io/adk-docs/safety/
+    confidence: low
+  requires:
+  - guardrails
+  note: 模型归纳的诊断概念，非来源直接命名；待专项来源复核。
+- id: authorization_boundary
+  name: 授权边界
+  aliases:
+  - Authorization Boundary
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://google.github.io/adk-docs/safety/
+    confidence: medium
+  requires:
+  - least_privilege
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: agent_loop
+  name: 代理执行循环
+  aliases:
+  - Agent Loop
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: function_calling
+  name: 函数调用协议
+  aliases:
+  - Function Calling
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: tool_schema
+  name: 工具模式契约
+  aliases:
+  - Tool Schema
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - function_calling
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: structured_outputs
+  name: 结构化输出
+  aliases:
+  - Structured Outputs
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - language_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: computer_use
+  name: 桌面操作
+  aliases:
+  - Computer Use
+  - Desktop Use
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: browser_use
+  name: 浏览器操作
+  aliases:
+  - Browser Use
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: agent_harness
+  name: 代理运行框架
+  aliases:
+  - Agent Harness
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/
+    confidence: medium
+  requires:
+  - agent_loop
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: handoff
+  name: 代理交接
+  aliases:
+  - Agent Handoff
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/
+    confidence: medium
+  requires:
+  - agent_loop
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: agent_tracing
+  name: 代理轨迹追踪
+  aliases:
+  - Agent Tracing
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/
+    confidence: medium
+  requires:
+  - agent_loop
+  - experiment_tracking
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: session_memory
+  name: 会话记忆
+  aliases:
+  - Session Memory
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/
+    confidence: medium
+  requires:
+  - agent_loop
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: tool_error_recovery
+  name: 工具错误恢复
+  aliases:
+  - Tool Error Recovery
+  cluster: agent_harness
+  importance: high
+  source:
+    type: model
+    ref: WP-1b 编辑补洞；相邻外部概念见 https://openai.github.io/openai-agents-python/
+    confidence: low
+  requires:
+  - agent_loop
+  note: 模型归纳的诊断概念，非来源直接命名；待专项来源复核。
+- id: agent_plugins
+  name: 代理插件
+  aliases:
+  - Agent Plugins
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 编辑补洞；相邻外部概念见 https://openai.github.io/openai-agents-python/
+    confidence: low
+  requires:
+  - agent_harness
+  note: 模型归纳的诊断概念，非来源直接命名；待专项来源复核。
+- id: mcp
+  name: 模型上下文协议
+  aliases:
+  - Model Context Protocol
+  - MCP
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://modelcontextprotocol.io/specification/2025-06-18
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mcp_tools
+  name: MCP工具能力
+  aliases:
+  - MCP Tools
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://modelcontextprotocol.io/specification/2025-06-18
+    confidence: medium
+  requires:
+  - mcp
+  - tool_schema
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mcp_resources
+  name: MCP资源能力
+  aliases:
+  - MCP Resources
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://modelcontextprotocol.io/specification/2025-06-18
+    confidence: medium
+  requires:
+  - mcp
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mcp_authorization
+  name: MCP授权
+  aliases:
+  - MCP Authorization
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://modelcontextprotocol.io/specification/2025-06-18
+    confidence: medium
+  requires:
+  - mcp
+  - authorization_boundary
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: workflow_orchestration
+  name: 代理工作流编排
+  aliases:
+  - Agent Workflow Orchestration
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://google.github.io/adk-docs/
+    confidence: medium
+  requires:
+  - agent_loop
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: persistent_knowledge
+  name: 代理持久知识库
+  aliases:
+  - Agent Persistent Knowledge Base
+  - LLM Wiki
+  cluster: agent_harness
+  importance: high
+  source:
+    type: model
+    ref: WP-1b 编辑补洞；相邻外部概念见 https://google.github.io/adk-docs/
+    confidence: low
+  requires:
+  - session_memory
+  - retrieval_augmented_generation
+  note: 模型归纳的诊断概念，非来源直接命名；待专项来源复核。
+- id: context_management
+  name: 代理上下文管理
+  aliases:
+  - Agent Context Management
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/context/
+    confidence: medium
+  requires:
+  - session_memory
+  note: 实际读取官方 Local context / Agent/LLM context 章节。
+- id: dense_retrieval
+  name: 稠密检索
+  aliases:
+  - Dense Retrieval
+  - DPR
+  cluster: retrieval_search
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2004.04906
+    confidence: medium
+  requires:
+  - word_embedding
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: sparse_retrieval
+  name: 稀疏检索
+  aliases:
+  - Sparse Retrieval
+  - BM25
+  cluster: retrieval_search
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2004.04906
+    confidence: medium
+  requires:
+  - tokenization
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: hybrid_search
+  name: 混合检索
+  aliases:
+  - Hybrid Search
+  cluster: retrieval_search
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2004.04906
+    confidence: medium
+  requires:
+  - dense_retrieval
+  - sparse_retrieval
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: reranking
+  name: 重排序
+  aliases:
+  - Reranking
+  cluster: retrieval_search
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2004.04906
+    confidence: medium
+  requires:
+  - dense_retrieval
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: vector_index
+  name: 向量索引
+  aliases:
+  - Vector Index
+  - ANN index
+  cluster: retrieval_search
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2004.04906
+    confidence: medium
+  requires:
+  - dense_retrieval
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: chunking
+  name: 知识库分块
+  aliases:
+  - Knowledge Chunking
+  cluster: retrieval_search
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2004.04906
+    confidence: medium
+  requires:
+  - tokenization
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: retrieval_evaluation
+  name: 检索评估
+  aliases:
+  - Retrieval Evaluation
+  cluster: retrieval_search
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2004.04906
+    confidence: medium
+  requires:
+  - precision_recall
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: web_search
+  name: 联网搜索
+  aliases:
+  - Web Search
+  cluster: retrieval_search
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - agent_tool_use
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: citation_grounding
+  name: 引文溯源
+  aliases:
+  - Citation Grounding
+  cluster: retrieval_search
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/tools/
+    confidence: medium
+  requires:
+  - retrieval_augmented_generation
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: vlm
+  name: 视觉语言模型
+  aliases:
+  - Vision-language Model
+  - VLM
+  - MLLM
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.13549
+    confidence: medium
+  requires:
+  - vision_transformer
+  - language_model
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: vision_projector
+  name: 视觉投影连接器
+  aliases:
+  - Vision Projector
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.13549
+    confidence: medium
+  requires:
+  - vlm
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: visual_instruction_tuning
+  name: 视觉指令微调
+  aliases:
+  - Visual Instruction Tuning
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.13549
+    confidence: medium
+  requires:
+  - vlm
+  - supervised_fine_tuning
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: visual_grounding
+  name: 视觉定位
+  aliases:
+  - Visual Grounding
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.13549
+    confidence: medium
+  requires:
+  - vlm
+  - object_detection
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: ocr_understanding
+  name: 文字图像理解
+  aliases:
+  - OCR Understanding
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.13549
+    confidence: medium
+  requires:
+  - vlm
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: multimodal_hallucination
+  name: 多模态幻觉
+  aliases:
+  - Multimodal Hallucination
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.13549
+    confidence: medium
+  requires:
+  - vlm
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: video_understanding
+  name: 视频理解
+  aliases:
+  - Video Understanding
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.13549
+    confidence: medium
+  requires:
+  - vlm
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: clip
+  name: 图文对比预训练
+  aliases:
+  - Contrastive Language-Image Pretraining
+  - CLIP
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2103.00020
+    confidence: medium
+  requires:
+  - contrastive_learning
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: vla
+  name: 视觉语言动作模型
+  aliases:
+  - Vision-language-action Model
+  - VLA
+  cluster: multimodal_vision
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2307.15818
+    confidence: medium
+  requires:
+  - vlm
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: embodied_intelligence
+  name: 具身智能
+  aliases:
+  - Embodied Intelligence
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2307.15818
+    confidence: medium
+  requires:
+  - mdp
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: action_tokenization
+  name: 动作离散化
+  aliases:
+  - Action Tokenization
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2307.15818
+    confidence: medium
+  requires:
+  - vla
+  - tokenization
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: autonomous_driving
+  name: 自动驾驶端到端规划
+  aliases:
+  - End-to-end Autonomous Driving
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.10156
+    confidence: medium
+  requires:
+  - object_detection
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: bev_representation
+  name: 鸟瞰图表示
+  aliases:
+  - Bird's-eye-view Representation
+  - BEV
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.10156
+    confidence: medium
+  requires:
+  - representation_learning
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: motion_prediction
+  name: 运动预测
+  aliases:
+  - Motion Prediction
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.10156
+    confidence: medium
+  requires:
+  - object_detection
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: closed_loop_control
+  name: 闭环控制评估
+  aliases:
+  - Closed-loop Control Evaluation
+  cluster: multimodal_vision
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.10156
+    confidence: medium
+  requires:
+  - mdp
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: ddpm
+  name: 去噪扩散概率模型
+  aliases:
+  - Denoising Diffusion Probabilistic Model
+  - DDPM
+  cluster: generative_media
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2209.00796v15
+    confidence: medium
+  requires:
+  - diffusion_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: score_matching
+  name: 分数匹配
+  aliases:
+  - Score Matching
+  cluster: generative_media
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2209.00796v15
+    confidence: medium
+  requires:
+  - probability
+  - gradient
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: ddim
+  name: 隐式扩散采样
+  aliases:
+  - Denoising Diffusion Implicit Model
+  - DDIM
+  cluster: generative_media
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2209.00796v15
+    confidence: medium
+  requires:
+  - diffusion_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: classifier_free_guidance
+  name: 无分类器引导
+  aliases:
+  - Classifier-free Guidance
+  - CFG
+  cluster: generative_media
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2209.00796v15
+    confidence: medium
+  requires:
+  - diffusion_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: latent_diffusion
+  name: 潜空间扩散
+  aliases:
+  - Latent Diffusion
+  - LDM
+  cluster: generative_media
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2209.00796v15
+    confidence: medium
+  requires:
+  - diffusion_model
+  - vae
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: text_to_image
+  name: 文本生图
+  aliases:
+  - Text-to-image Generation
+  - T2I
+  cluster: generative_media
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2209.00796v15
+    confidence: medium
+  requires:
+  - diffusion_model
+  - word_embedding
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: video_generation
+  name: 视频生成
+  aliases:
+  - Video Generation
+  cluster: generative_media
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2209.00796v15
+    confidence: medium
+  requires:
+  - diffusion_model
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: flow_matching
+  name: 流匹配
+  aliases:
+  - Flow Matching
+  cluster: generative_media
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 模型补洞；diffusion survey正文未定位流匹配章节
+    confidence: low
+  requires:
+  - probability
+  note: 模型归纳的诊断概念，非来源直接命名；待专项来源复核。
+- id: dit
+  name: 扩散Transformer
+  aliases:
+  - Diffusion Transformer
+  - DiT
+  cluster: generative_media
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2212.09748
+    confidence: medium
+  requires:
+  - diffusion_model
+  - transformer
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: kv_cache
+  name: 键值缓存
+  aliases:
+  - Key-value Cache
+  - KV cache
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2309.06180
+    confidence: medium
+  requires:
+  - autoregressive_decoding
+  - multihead_attention
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: paged_attention
+  name: 分页注意力
+  aliases:
+  - PagedAttention
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2309.06180
+    confidence: medium
+  requires:
+  - kv_cache
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: continuous_batching
+  name: 连续批处理
+  aliases:
+  - Continuous Batching
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2309.06180
+    confidence: medium
+  requires:
+  - autoregressive_decoding
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。 被裁决删除的前置在本节点机制题中内联：batch_prediction；不再独立诊断。
+- id: prefix_caching
+  name: 前缀缓存
+  aliases:
+  - Prefix Caching
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2309.06180
+    confidence: medium
+  requires:
+  - kv_cache
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: prefill_decode
+  name: 预填充与解码分离
+  aliases:
+  - Prefill and Decode
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2309.06180
+    confidence: medium
+  requires:
+  - autoregressive_decoding
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: serving_slo
+  name: 推理服务等级目标
+  aliases:
+  - Serving SLO
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2309.06180
+    confidence: medium
+  requires:
+  - latency
+  - throughput
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: flash_attention
+  name: IO感知精确注意力
+  aliases:
+  - FlashAttention
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2205.14135
+    confidence: medium
+  requires:
+  - attn_scaled_dot_product
+  - gpu_compute
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: weight_quantization
+  name: 权重量化
+  aliases:
+  - Weight Quantization
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.00978
+    confidence: medium
+  requires:
+  - model_compression
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: activation_quantization
+  name: 激活量化
+  aliases:
+  - Activation Quantization
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.00978
+    confidence: medium
+  requires:
+  - model_compression
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: post_training_quantization
+  name: 训练后量化
+  aliases:
+  - Post-training Quantization
+  - PTQ
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.00978
+    confidence: medium
+  requires:
+  - weight_quantization
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: quantization_aware_training
+  name: 量化感知训练
+  aliases:
+  - Quantization-aware Training
+  - QAT
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.00978
+    confidence: medium
+  requires:
+  - weight_quantization
+  - backpropagation
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: context_extension
+  name: 上下文窗口扩展
+  aliases:
+  - Context Window Extension
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2306.15595
+    confidence: medium
+  requires:
+  - rope
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: tensor_parallelism
+  name: 张量并行
+  aliases:
+  - Tensor Parallelism
+  - TP
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - model_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: pipeline_parallelism
+  name: 流水线并行
+  aliases:
+  - Pipeline Parallelism
+  - PP
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - model_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: expert_parallelism
+  name: 专家并行
+  aliases:
+  - Expert Parallelism
+  - EP
+  cluster: systems_infra
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - mixture_of_experts
+  - model_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: fsdp
+  name: 全分片数据并行
+  aliases:
+  - Fully Sharded Data Parallel
+  - FSDP
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - data_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: zero_sharding
+  name: 优化器状态分片
+  aliases:
+  - Zero Redundancy Optimizer
+  - ZeRO
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - data_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mixed_precision
+  name: 混合精度训练
+  aliases:
+  - Mixed Precision Training
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - gpu_compute
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: holistic_evaluation
+  name: 全维度模型评估
+  aliases:
+  - Holistic Model Evaluation
+  - HELM
+  cluster: evaluation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2211.09110
+    confidence: medium
+  requires:
+  - benchmarking
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: llm_as_judge
+  name: 模型裁判
+  aliases:
+  - LLM-as-Judge
+  cluster: evaluation
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 编辑补洞；相邻外部概念见 https://arxiv.org/abs/2211.09110
+    confidence: low
+  requires:
+  - benchmarking
+  note: 模型归纳的诊断概念，非来源直接命名；待专项来源复核。
+- id: agent_benchmark
+  name: 代理任务评测
+  aliases:
+  - Agent Benchmark
+  - AgentBench
+  cluster: evaluation
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2308.03688
+    confidence: medium
+  requires:
+  - agent_loop
+  - benchmarking
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: web_task_success
+  name: 网页任务成功率
+  aliases:
+  - Web Task Success
+  - WebArena
+  cluster: evaluation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2307.13854
+    confidence: medium
+  requires:
+  - browser_use
+  - benchmarking
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: desktop_task_success
+  name: 桌面任务成功率
+  aliases:
+  - Desktop Task Success
+  - OSWorld
+  cluster: evaluation
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2404.07972
+    confidence: medium
+  requires:
+  - computer_use
+  - benchmarking
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: multimodal_benchmark
+  name: 多模态学科评测
+  aliases:
+  - Multimodal Benchmark
+  - MMMU
+  cluster: evaluation
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/abs/2311.16502
+    confidence: medium
+  requires:
+  - vlm
+  - benchmarking
+  note: 摘要级外部锚点；细机制/依赖为编者推断，非逐边外部证明。
+- id: local_context
+  name: 执行侧本地上下文
+  aliases:
+  - Local Execution Context
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/context/
+    confidence: medium
+  requires:
+  - agent_harness
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: llm_context
+  name: 模型可见上下文
+  aliases:
+  - LLM-visible Context
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/context/
+    confidence: medium
+  requires:
+  - context_management
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: context_compaction
+  name: 上下文压缩
+  aliases:
+  - Context Compaction
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/context/
+    confidence: medium
+  requires:
+  - context_management
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: turn_budget
+  name: 代理轮次预算
+  aliases:
+  - Agent Turn Budget
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/running_agents/
+    confidence: medium
+  requires:
+  - agent_loop
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: run_resumption
+  name: 中断后恢复执行
+  aliases:
+  - Run Resumption
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/running_agents/
+    confidence: medium
+  requires:
+  - agent_loop
+  - session_memory
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: conversation_state
+  name: 对话状态管理
+  aliases:
+  - Conversation State Management
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/running_agents/
+    confidence: medium
+  requires:
+  - session_memory
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: streaming_tool_calls
+  name: 流式工具调用
+  aliases:
+  - Streaming Tool Calls
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/running_agents/
+    confidence: medium
+  requires:
+  - function_calling
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: termination_policy
+  name: 代理终止策略
+  aliases:
+  - Agent Termination Policy
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/running_agents/
+    confidence: medium
+  requires:
+  - agent_loop
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: history_filtering
+  name: 会话历史筛选
+  aliases:
+  - Conversation History Filtering
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/sessions/
+    confidence: medium
+  requires:
+  - session_memory
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: memory_correction
+  name: 会话记忆纠错
+  aliases:
+  - Session Memory Correction
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/sessions/
+    confidence: medium
+  requires:
+  - session_memory
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mcp_transport
+  name: MCP传输选择
+  aliases:
+  - MCP Transport Selection
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/mcp/
+    confidence: medium
+  requires:
+  - mcp
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mcp_tool_filter
+  name: MCP工具过滤
+  aliases:
+  - MCP Tool Filtering
+  cluster: agent_harness
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/mcp/
+    confidence: medium
+  requires:
+  - mcp
+  - least_privilege
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mcp_approval
+  name: MCP工具审批
+  aliases:
+  - MCP Tool Approval
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/mcp/
+    confidence: medium
+  requires:
+  - mcp
+  - human_approval
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: mcp_tool_caching
+  name: MCP工具清单缓存
+  aliases:
+  - MCP Tool-list Caching
+  cluster: agent_harness
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/mcp/
+    confidence: medium
+  requires:
+  - mcp
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: input_guardrail
+  name: 输入护栏
+  aliases:
+  - Input Guardrail
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/guardrails/
+    confidence: medium
+  requires:
+  - guardrails
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: output_guardrail
+  name: 输出护栏
+  aliases:
+  - Output Guardrail
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/guardrails/
+    confidence: medium
+  requires:
+  - guardrails
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: tool_guardrail
+  name: 工具级护栏
+  aliases:
+  - Tool Guardrail
+  cluster: safety_redteam
+  importance: high
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/guardrails/
+    confidence: medium
+  requires:
+  - guardrails
+  - function_calling
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: guardrail_tripwire
+  name: 护栏熔断语义
+  aliases:
+  - Guardrail Tripwire
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: documentation
+    ref: https://openai.github.io/openai-agents-python/guardrails/
+    confidence: medium
+  requires:
+  - guardrails
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: guardrail_race
+  name: 并行护栏竞态
+  aliases:
+  - Parallel Guardrail Race
+  cluster: safety_redteam
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 模型补洞；相邻外部机制见 https://openai.github.io/openai-agents-python/guardrails/
+    confidence: low
+  requires:
+  - guardrails
+  - agent_loop
+  note: 模型提出的诊断切面，名称与边待专项核验。
+- id: kv_cache_quantization
+  name: KV缓存量化
+  aliases:
+  - KV Cache Quantization
+  cluster: efficiency_serving
+  importance: high
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/features/quantization/
+    confidence: medium
+  requires:
+  - kv_cache
+  - weight_quantization
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: fp8_inference
+  name: FP8推理
+  aliases:
+  - FP8 Inference
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/features/quantization/
+    confidence: medium
+  requires:
+  - activation_quantization
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: gptq
+  name: 二阶训练后量化
+  aliases:
+  - GPTQ
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/features/quantization/
+    confidence: medium
+  requires:
+  - post_training_quantization
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: quantized_moe
+  name: 量化混合专家
+  aliases:
+  - Quantized MoE
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/features/quantization/
+    confidence: medium
+  requires:
+  - mixture_of_experts
+  - weight_quantization
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: prefix_cache_limits
+  name: 前缀缓存适用边界
+  aliases:
+  - Prefix Cache Limits
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
+    confidence: medium
+  requires:
+  - prefix_caching
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: prefix_cache_key
+  name: 前缀缓存身份键
+  aliases:
+  - Prefix Cache Identity Key
+  cluster: efficiency_serving
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 模型补洞；相邻外部机制见 https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/
+    confidence: low
+  requires:
+  - prefix_caching
+  note: 模型提出的诊断切面，名称与边待专项核验。
+- id: inference_data_parallel
+  name: 推理数据并行
+  aliases:
+  - Inference Data Parallelism
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/serving/parallelism_scaling/
+    confidence: medium
+  requires:
+  - data_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: inference_tensor_parallel
+  name: 推理张量并行
+  aliases:
+  - Inference Tensor Parallelism
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/serving/parallelism_scaling/
+    confidence: medium
+  requires:
+  - tensor_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: inference_pipeline_parallel
+  name: 推理流水并行
+  aliases:
+  - Inference Pipeline Parallelism
+  cluster: systems_infra
+  importance: medium
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/serving/parallelism_scaling/
+    confidence: medium
+  requires:
+  - pipeline_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: moe_dispatch
+  name: 专家分发通信
+  aliases:
+  - MoE Dispatch Communication
+  cluster: systems_infra
+  importance: high
+  source:
+    type: documentation
+    ref: https://docs.vllm.ai/en/latest/serving/parallelism_scaling/
+    confidence: medium
+  requires:
+  - expert_parallelism
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: iterative_posttraining
+  name: 迭代后训练
+  aliases:
+  - Iterative Post-training
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - supervised_fine_tuning
+  - direct_preference_optimization
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: preference_annealing
+  name: 偏好数据退火选择
+  aliases:
+  - Preference Data Annealing Selection
+  cluster: posttraining_alignment
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 模型补洞；相邻外部机制见 https://arxiv.org/html/2407.21783v3
+    confidence: low
+  requires:
+  - preference_data
+  note: 模型提出的诊断切面，名称与边待专项核验。
+- id: sft_loss_mask
+  name: 指令训练损失掩码
+  aliases:
+  - SFT Loss Mask
+  cluster: posttraining_alignment
+  importance: high
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - supervised_fine_tuning
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。
+- id: reward_ensemble
+  name: 奖励模型集成
+  aliases:
+  - Reward Model Ensemble
+  cluster: posttraining_alignment
+  importance: medium
+  source:
+    type: model
+    ref: WP-1b 模型补洞；相邻外部机制见 https://arxiv.org/html/2407.21783v3
+    confidence: low
+  requires:
+  - reward_model
+  note: 模型提出的诊断切面，名称与边待专项核验。
+- id: preference_margin
+  name: 偏好间隔建模
+  aliases:
+  - Preference Margin Modeling
+  cluster: posttraining_alignment
+  importance: medium
+  source:
+    type: paper
+    ref: https://arxiv.org/html/2407.21783v3
+    confidence: medium
+  requires:
+  - preference_data
+  note: 按来源可读章节归纳；依赖为稀疏机制先修，非目录顺序。

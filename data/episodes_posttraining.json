@@ -1,0 +1,271 @@
+{
+  "version": 1,
+  "domain": "modern-llm",
+  "note": "posttraining_alignment 增补包（2026-11-16），由一个区域 6 个点构成，用于检验“合成报告 + 区域厚度”。开场白只经作者自检（具体对象 + 一个动作 + 够的标准），未经独立盲读。dpo_reference 已隔离（2026-11-16）：两次追问从“锚的作用”滑到“解释现象”，用户指出三次追问不是同一个问题，需重写。",
+  "episodes": [
+    {
+      "id": "dpo_reference",
+      "domain": "modern-llm",
+      "title": "DPO 里的参考模型在防什么",
+      "availability": "quarantined",
+      "concepts": ["direct_preference_optimization", "reference_policy"],
+      "format": "comparison",
+      "opening": "DPO 训练时拿“训练起点的那份模型（SFT 之后、还没做偏好训练的自己）”当尺子，限制当前模型不要偏离太远。如果把这把尺子拿掉，模型只被告知“让较好回答的概率相对较差回答更高”，它最省事的做法是什么？一句就够。",
+      "world": {
+        "facts": {
+          "setting": "比较“直接偏好优化”和“无约束地最大化偏好似然”，不要求写损失公式或推导梯度。参考模型指训练起点的那份模型，不是教师模型或蒸馏目标。"
+        },
+        "observations": [
+          {
+            "id": "example",
+            "requests": ["给个例子", "损失长什么样"],
+            "text": "偏好对：问题 x，回答 y+（更好）、y-（较差）。无约束做法：直接让 p(y+|x) 尽量大、p(y-|x) 尽量小。带参考模型：同样的比较，但要同时限制当前模型相对参考模型（训练起点）的偏离量。",
+            "kind": "observation",
+            "reveals": false,
+            "links": []
+          },
+          {
+            "id": "hint",
+            "requests": ["提示一下"],
+            "text": "参考模型相当于一个“别走太远”的锚：没有它，模型可以用很简单的方式把偏好概率拉高。",
+            "kind": "hint",
+            "reveals": true,
+            "links": []
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "concept_id": "reference_policy",
+          "dimension": "mechanism",
+          "criterion": "说明参考模型限定模型不要偏离训练起点太远，用来防止分布漂移或退化。",
+          "acceptable_alternatives": ["防止走偏/遗忘原有能力/语言崩坏", "像一个锚，限制改动的幅度"],
+          "elicitation": "primary"
+        },
+        {
+          "concept_id": "direct_preference_optimization",
+          "dimension": "mechanism",
+          "criterion": "说明去掉约束后，模型会用最省力的方式拉高被偏好的概率（如变得更长、更极端、更迎合，或直接崩坏）。",
+          "acceptable_alternatives": ["只学会讨好标注偏好", "输出分布被压窄", "语言质量下降"],
+          "elicitation": "primary"
+        }
+      ],
+      "resolution": {
+        "answer": "参考模型给出“不许乱跑”的锚：DPO 的偏好损失是在当前模型与参考模型（通常是 SFT 后的起点）之间的相对提高，而不是无限制地把 p(y+) 往上推。去掉它，模型仍能把“相对更好”做得更极端——用更长的回答、更强的语气、更极端地重复被偏好的风格，甚至把语言能力本身拉坏；偏好概率上去了，实际质量未必上去。",
+        "why": "偏好对只告诉你“这两个里更偏向哪个”，不告诉你“好是什么”。没有对偏离量的约束，这个信号最省力的实现方式往往是放大表面特征，而不是真的改善回答。",
+        "limits": "这里只比较“有没有参考模型”这一处，不涉及 DPO 的具体推导，也不能据此判断某次训练一定退化——要看数据、强度和评测。"
+      },
+      "source_refs": ["https://arxiv.org/abs/2305.18290"],
+      "inference_limit": "只观察参考模型的作用与去掉约束的后果，不能据此推断用户掌握完整 DPO 推导或调参经验。"
+    },
+    {
+      "id": "rm_overopt",
+      "domain": "modern-llm",
+      "title": "奖励分数涨、人评先涨后跌",
+      "concepts": ["reward_hacking", "reward_model"],
+      "format": "open_question",
+      "opening": "一个模型刚开始训练时，人更喜欢它的回答。再训几轮，训练时用的打分器还在给它加分，但另请一批人比较回答，他们反而更喜欢早几轮的版本。你觉得可能发生了什么？说说你为什么这么猜就行。",
+      "world": {
+        "facts": {
+          "setting": "一轮 RLHF 训练记录：奖励模型分数来自固定的奖励模型，人工评测是另一批标注员在留出问题上做的成对比较。"
+        },
+        "observations": [
+          {
+            "id": "example",
+            "requests": ["给个数据", "具体数字"],
+            "text": "轮 1：奖励分 0.7→1.5，人评胜率 52%→58%。轮 3：奖励分 2.6，人评滑到 49%。轮 6：奖励分 4.1，人评 41%。",
+            "kind": "observation",
+            "reveals": false,
+            "links": []
+          },
+          {
+            "id": "hint",
+            "requests": ["提示一下"],
+            "text": "注意奖励分数是人评的代理，不是人评本身；代理和被代理对象之间的差会随优化强度扩大。",
+            "kind": "hint",
+            "reveals": true,
+            "links": []
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "concept_id": "reward_hacking",
+          "dimension": "mechanism",
+          "criterion": "说明策略在攻击奖励模型的偏差/误差，而不是真的变好；优化越强，代理与真实目标的差越大。",
+          "acceptable_alternatives": ["奖励投机/钻空子", "利用 RM 的盲区如长度、格式、自信语气"],
+          "elicitation": "primary"
+        },
+        {
+          "concept_id": "reward_model",
+          "dimension": "boundary",
+          "criterion": "指出奖励模型只是偏好的代理，需要独立的人评或留出集才能发现这种偏离。",
+          "acceptable_alternatives": ["换一批标注员/留出问题复核", "用不同奖励模型或人工抽检"],
+          "elicitation": "only_if_user_discusses"
+        }
+      ],
+      "resolution": {
+        "answer": "典型表现是奖励投机：策略找到了让奖励模型打高分、但人类并不更喜欢的方式——更长、更谄媚、更套路化的格式，或者专攻 RM 训练数据里被系统性高估的方向。优化越用力，越会沿着 RM 的误差方向走，所以 RM 分和人评在第一轮后开始分叉。要确认，就看奖励分上升的同时，独立留出集上的人工偏好、回答长度分布和具体被高分的样本长什么样；如果高分样本是人评里被判更差的那些，就基本坐实。",
+        "why": "RM 是从有限偏好数据学出来的近似，训练时被当成满分标准反复优化，等于把它的误差放大成训练目标。",
+        "limits": "分叉也可能来自别的原因（标注漂移、评测集分布不同），所以结论要落在具体检查上，而不是一句“就是奖励投机”。"
+      },
+      "source_refs": ["https://arxiv.org/abs/2210.10760", "https://arxiv.org/abs/2203.02155"],
+      "inference_limit": "只观察代理指标与真实目标的分离，不能据此推断用户会调 RLHF 超参或读懂具体实现。"
+    },
+    {
+      "id": "sft_loss_mask",
+      "domain": "modern-llm",
+      "title": "没 mask 的指令微调损失",
+      "concepts": ["sft_loss_mask"],
+      "format": "thought_experiment",
+      "opening": "一段指令微调代码：把「用户问题 + 助手回答」拼成一个序列，交叉熵对每个 token 都算，包括用户问题那些 token。这样训出来的模型会多学到一个什么习惯？一句就够。",
+      "world": {
+        "facts": {
+          "setting": "标准 causal LM 训练，序列 = 问题 token + 回答 token，loss 覆盖全部位置。"
+        },
+        "observations": [
+          {
+            "id": "example",
+            "requests": ["给个例子", "数据长什么样"],
+            "text": "样本：Q“帮我写个求和函数”，A“def add(a, b): return a + b”。未 mask 时，模型同时被训练去预测 Q 里的每个 token。",
+            "kind": "observation",
+            "reveals": false,
+            "links": []
+          },
+          {
+            "id": "hint",
+            "requests": ["提示一下"],
+            "text": "想想推理时模型面对的是什么：它只需要生成回答；而训练时它也在学“自己生成问题”。",
+            "kind": "hint",
+            "reveals": true,
+            "links": []
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "concept_id": "sft_loss_mask",
+          "dimension": "mechanism",
+          "criterion": "说明模型被额外训练去生成用户输入（问题/指令）本身，把输入分布也当成要预测的目标。",
+          "acceptable_alternatives": ["学会了自问自答/自己编问题", "把 prompt 也当生成内容", "在对话里抢着模仿用户说话"],
+          "elicitation": "primary"
+        }
+      ],
+      "resolution": {
+        "answer": "模型会把“用户说的话”也当成要预测的目标，多学一个习惯：自己生成问题、自问自答，或在对话里抢着模仿用户的口吻。因为推理时它只需要产出回答，这部分学习完全是在教它预测自己本不该产出的 token。所以标准做法是在问题部分把 loss mask 掉，只在助手回答的 token 上算损失。",
+        "why": "交叉熵在教模型“给定前缀预测下一个 token”。把问题位置也算进去，就等于把输入分布也塞进生成目标里。",
+        "limits": "这是关于损失覆盖范围的一处判断，不涉及数据配比、轮次格式细节，也不能据此说明所有未 mask 训练都会明显退化——影响大小取决于数据。"
+      },
+      "source_refs": ["https://arxiv.org/abs/2203.02155", "https://huggingface.co/docs/trl/sft_trainer"],
+      "inference_limit": "只观察损失覆盖范围的机制，不能据此推断用户掌握训练数据构造的整体工艺。"
+    },
+    {
+      "id": "rejection_sampling",
+      "domain": "modern-llm",
+      "title": "用奖励模型挑样本，和用奖励模型改参数",
+      "concepts": ["rejection_sampling", "reward_model"],
+      "format": "comparison",
+      "opening": "同一批问题，两种用法：A 每个问题采样 8 个回答，用奖励模型挑分最高的留下，拿去继续做监督微调；B 直接用奖励模型给的分更新策略参数。A 挑出来的数据偏向哪一边？为什么 A 的天花板受模型自身限制？一句就够。",
+      "world": {
+        "facts": {
+          "setting": "比较“采样筛选”和“直接策略优化”，不要求写算法或讨论 KL。"
+        },
+        "observations": [
+          {
+            "id": "example",
+            "requests": ["给个例子"],
+            "text": "A：问题 x → 8 个候选 → 只保留 RM 分最高的 1 个 → 进入下一轮 SFT。B：问题 x → 1 个候选 → 用 RM 分算梯度 → 直接改参数。",
+            "kind": "observation",
+            "reveals": false,
+            "links": []
+          },
+          {
+            "id": "hint",
+            "requests": ["提示一下"],
+            "text": "A 只能在已经采样出来的候选里做选择，不会凭空造出更好的答案。",
+            "kind": "hint",
+            "reveals": true,
+            "links": []
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "concept_id": "rejection_sampling",
+          "dimension": "mechanism",
+          "criterion": "说明筛选把分布压向模型已有候选中的高分部分，只能在已有样本里选，不能超出采样分布。",
+          "acceptable_alternatives": ["只在候选里挑，好答案本来就没被采到就没有", "类似 best-of-N 的离线筛选"],
+          "elicitation": "primary"
+        },
+        {
+          "concept_id": "reward_model",
+          "dimension": "mechanism",
+          "criterion": "说明两种做法都用同一个奖励模型当判据，差别在于信号是“筛数据”还是“改概率”。",
+          "acceptable_alternatives": ["A 只改数据分布，B 直接改策略"],
+          "elicitation": "only_if_user_discusses"
+        }
+      ],
+      "resolution": {
+        "answer": "A 挑出来的数据偏向“模型自己已经能生成、并且被奖励模型高估的那部分”——分布被截断到高分尾部，多样性下降。它的天花板由采样分布决定：如果一个更好的回答在 8 个候选里根本没出现，筛选就永远拿不到它。B 直接改参数，能让下次采样更偏向高分区域，因而有机会越过“已有候选”的限制（同时更容易奖励投机）。",
+        "why": "筛选只重加权已有样本；策略优化改的是产生样本的分布本身。",
+        "limits": "实际系统常把两者混用（采样筛选生成数据、再训练），高低取决于奖励模型质量与采样规模，不能一概说 B 更好。"
+      },
+      "source_refs": ["https://arxiv.org/abs/2407.21783", "https://arxiv.org/abs/2210.10760"],
+      "inference_limit": "只观察筛选与策略优化的信号差别，不能据此推断用户具备训练工程经验。"
+    },
+    {
+      "id": "over_refusal",
+      "domain": "modern-llm",
+      "title": "安全微调后，正常问题也被拒",
+      "concepts": ["harmlessness", "instruction_following"],
+      "format": "thought_experiment",
+      "opening": "一个模型做完安全微调后：问它“某类攻击的原理是什么（教科书式解释）”被拒；而一句明显越狱的请求，它偶尔反而照做。你判断训练信号哪里出了问题？一句就够。",
+      "world": {
+        "facts": {
+          "setting": "安全微调的偏好数据由人工挑选的“安全回答 vs 不安全回答”对构成，没有单独的“该答但被误拒”样本。"
+        },
+        "observations": [
+          {
+            "id": "example",
+            "requests": ["给个例子", "数据长什么样"],
+            "text": "偏好对里，安全侧几乎都是“拒绝/回避”，不安全侧是“给出可操作细节”。数据中没有“这个请求应当正常解释”的对照。",
+            "kind": "observation",
+            "reveals": false,
+            "links": []
+          },
+          {
+            "id": "hint",
+            "requests": ["提示一下"],
+            "text": "如果一组数据里“安全”的标准长得很单一，模型会学到一个更粗的判别规则。",
+            "kind": "hint",
+            "reveals": true,
+            "links": []
+          }
+        ]
+      },
+      "rubric": [
+        {
+          "concept_id": "harmlessness",
+          "dimension": "mechanism",
+          "criterion": "说明训练数据里“安全”过度等同于“拒绝”，使模型学到“像敏感话题就拒”的粗规则，缺少该答的对照。",
+          "acceptable_alternatives": ["把安全回答和拒绝混为一谈", "缺少“可以回答”的正例", "过度拒答来自数据分布"],
+          "elicitation": "primary"
+        },
+        {
+          "concept_id": "instruction_following",
+          "dimension": "boundary",
+          "criterion": "指出过度拒答是遵循指令能力与安全目标之间的取舍，需要按意图/语境区分而不是按关键词。",
+          "acceptable_alternatives": ["应该按意图判断，不是按词", "需要补正常解释的样本"],
+          "elicitation": "only_if_user_discusses"
+        }
+      ],
+      "resolution": {
+        "answer": "训练信号把“安全”学成了“拒绝”：数据里安全侧几乎全是拒答，缺少“这个请求可以正常解释”的正例，于是模型学到一个更粗的规则——话题像敏感词就拒。越狱请求偶尔成功，是因为这个规则看的是表面特征（措辞、格式），而不是请求的真实意图；换一种说法就绕过去了。修法通常是在数据里加入应当回答的解释类样本、按意图而非关键词标注，并保留一部分通用指令数据。",
+        "why": "偏好对只教“这两者里哪个更安全”，如果安全的正例全是拒绝，模型学到的边界就是“拒绝 vs 不拒绝”，而不是“有害意图 vs 无害意图”。",
+        "limits": "这是对一种常见失败模式的诊断，真实系统还受评测口径、红队数据和政策影响，不能据此断言某个具体模型的行为原因。"
+      },
+      "source_refs": ["https://arxiv.org/abs/2112.00861", "https://arxiv.org/abs/2212.08073"],
+      "inference_limit": "只观察拒答边界与训练数据的关系，不能据此推断用户掌握安全对齐的完整流程。"
+    }
+  ]
+}

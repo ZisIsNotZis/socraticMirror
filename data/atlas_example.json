@@ -1,0 +1,15 @@
+[
+ {"id":"a","type":"turn","scene":"长对话","prompt":"历史内容已经缓存。生成下一个字还需要碰以前的数据吗？","text":"旧 token 的 K 和 V 已经算过，不用重算，但新位置的查询还要读过去的 K、V。","claims":[
+ {"node":"kv_cache","kind":"explain","quote":"旧 token 的 K 和 V 已经算过，不用重算","why":"区分保留中间结果与重新计算。"},
+ {"node":"attn_scaled_dot_product","kind":"mention","quote":"查询还要读过去的 K、V","why":"用到了查询和历史键值的关系，尚未谈到打分和缩放。"}]},
+ {"id":"b","type":"turn","scene":"共享文档","prompt":"十个人问同一份长文档的不同问题。你会让他们共用什么？","text":"我猜完全一样的开头可以共用算好的 KV，分叉后各算各的。但要看实际 token 是否一致。","claims":[
+ {"node":"kv_cache","kind":"transfer","quote":"完全一样的开头可以共用算好的 KV，分叉后各算各的","why":"把保存历史计算的理由用于多用户共享前缀，主动限定分叉点。"},
+ {"node":"prefix_caching","kind":"derive","quote":"我猜完全一样的开头可以共用算好的 KV","why":"现场推出同一模型与配置下的前缀复用机会，未验证实现限制。"},
+ {"node":"prefix_cache_key","kind":"derive","quote":"要看实际 token 是否一致","why":"识别了 token 一致性这一条件，未声称它充分。"}]},
+ {"id":"c","type":"turn","scene":"排队","prompt":"每秒完成的请求多了一倍，单个用户一定更早看到首字吗？","text":"吞吐就是一秒完成多少个请求。既然翻倍了，每个人等的时间肯定减半。","claims":[
+ {"node":"throughput","kind":"explain","quote":"吞吐就是一秒完成多少个请求","why":"在题目约定的请求口径下能解释吞吐。"},
+ {"node":"latency","kind":"limit","quote":"每个人等的时间肯定减半","why":"从整体完成速率直接推出每人的首字等待时间，缺少并发和排队条件。","alternative":"可能默认了单请求串行、没有排队的设定。","probe":"一次并行做两份，每份仍需一秒，个人要等多久？"}]},
+ {"id":"d","type":"turn","scene":"批处理","prompt":"如果可以在一批任务结束之前补进新请求呢？","text":"那空出来的位置就能用上。","claims":[
+ {"node":"continuous_batching","kind":"hint","quote":"空出来的位置就能用上","why":"接住了提示，还未看到自己设计调度方式。"}]},
+ {"id":"m1","type":"insight","refs":["a","b","c"],"focus":"latency","model":"你会沿着“哪些计算还能复用”拆问题。从长对话换到多人共读，你主动找到了共享前缀的边界。","boundary":"在排队问题上，你把系统处理得更多直接换成了每个人等得更短。也可能是默认了单人串行，暂时不能断言你混淆了两者。","next":"先分清同时处理多少份和每份等多久。","reason":"这能把你对缓存节省工作的理解，连接到用户实际感受到的速度。","test":"两个窗口并行，每份服务仍需一分钟。比较同一时刻到达的第一位和第二位顾客各等多久。"}
+]

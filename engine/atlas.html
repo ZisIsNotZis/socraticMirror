@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Socratic Mirror · 知识地图</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(1190px,93%);background:#f5f5ef;color:#183d38;font:16px/1.65 system-ui,sans-serif}header,.row,.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #ced9d1}h1,h2,h3,p{margin:0}h1{font:700 clamp(28px,4vw,46px)/1.3 Georgia,serif;margin:25px 0 10px}h2{font-size:21px;margin:18px 0 8px}h3{font-size:17px}p{margin:8px 0}small,.muted{color:#516b66;font-size:14px}button,input,select{font:inherit;color:inherit;max-width:100%;border:1px solid #c6d7ce;border-radius:10px;background:white;padding:8px 12px}button{cursor:pointer}button:hover,button:focus-visible,button.on{border-color:#147467;box-shadow:0 0 0 2px #14746730}button.on{background:#e4f5ea}input{flex:1;min-width:min(100%,205px)}.filters{justify-content:flex-start;margin:16px 0}#counts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}#counts button{font-size:14px}.dot{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--c);margin-right:6px}.unknown{--c:#dce4df}.touched{--c:#eac05d}.supported{--c:#1f9177}.applied{--c:#4059ad}.check{--c:#d45d40}
+#areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px}#areas button{text-align:left;padding:14px}.matrix{display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 2px}.matrix i{margin:0;width:10px;height:10px;border-radius:2px}
+article,aside{border:1px solid #d9e4dc;background:white;border-radius:16px;padding:20px;min-width:0;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}.dark{background:#123f39;color:white}.dark button{color:#163d38}.dark small{color:#ace4cd}#index{display:flex;gap:7px;flex-wrap:wrap;max-height:325px;overflow:auto;padding:4px}#index button,.link{font-size:14px}.link{margin:3px;padding:5px 9px}blockquote{margin:9px 0;padding:10px 15px;background:#f4f6f0;border-left:3px solid #299577}hr{border:none;border-top:1px solid #dce5dd;margin:15px 0}footer{padding:24px 0 42px}#detail{scroll-margin-top:12px}#detail:focus{outline:2px solid #398875}#areas button b{font-size:16px}
+@media(max-width:700px){.pair{grid-template-columns:1fr}#areas{grid-template-columns:1fr 1fr;gap:7px}#areas button{padding:11px}#areas button b{font-size:14px}.matrix{gap:3px}.matrix i{width:8px;height:8px}article,aside{padding:15px}#counts button{padding:7px}header{font-size:14px}}
+.bridge{background:#e0efe5;border-left:4px solid #287860;margin:-6px 0 18px}.bridge p,.compare p{margin:8px 0}.compare{margin:16px 0;border:1px solid #bcd1c6;border-radius:16px;padding:14px;overflow-wrap:anywhere}.compare select{width:100%;min-width:0}.compare summary{cursor:pointer;font-weight:700}.pair>*{min-width:0}#connections small{overflow-wrap:anywhere}
+#matches article{margin-top:10px}mark{background:#ffe79a;color:#183d38}#matches button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.reason-branches{margin:7px 0 0;padding-left:20px}.reason-branches li{margin:9px 0}.reason-branches blockquote{margin:5px 0}
+</style>
+<header><b>◐　Socratic Mirror</b><small id="meta"></small></header>
+<main><h1 id="title"></h1><p id="summary"></p><div id="counts"></div>
+<small>每格一个概念。颜色表示观察到的证据，灰色只表示没探到。领域大小来自当前知识库，不能换算成能力分数。</small>
+<div class="filters"><input id="search" type="search" placeholder="搜概念、原话或判断依据" aria-label="搜索概念、别名、原话或判断依据"><select id="filter" aria-label="证据状态"></select><button id="reset">查看全部</button></div>
+<div id="matches" aria-live="polite"></div>
+<h2>A　/　领域覆盖</h2><div id="areas"></div>
+<div id="insights"></div>
+<div id="connections"></div>
+<div class="pair" id="browse"><article><h3 id="group"></h3><p class="muted">选一个概念，查看判断依据和相邻知识。</p><div id="index"></div></article><aside id="detail" tabindex="-1"></aside></div>
+</main><footer><small>本地静态快照 · 地图只使用明确记录的对话。更正或撤回请打开本机聊天页的“我的本机地图”。计划只体现思路，观察为本人陈述。相邻概念来自知识库的前置关系，不能据此推断你已经掌握或缺少它们。</small></footer>
+<script>
+const data=/*ATLAS*/;
+const $=id=>document.getElementById(id), nodes=data.nodes, byId=new Map(nodes.map(n=>[n.id,n]));
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,action,cls)=>{const b=el('button',text,cls);b.onclick=action;return b};
+const dot=n=>el('i',null,'dot '+n.status);
+let area='', selected='';
+$('title').textContent=data.title;
+$('meta').textContent=Object.keys(data.areas).length+' 个领域 · '+nodes.length+' 个概念';
+const explored=nodes.filter(n=>n.evidence.length);
+$('summary').textContent=data.turns?'已记录 '+data.turns+' 轮原话，涉及 '+new Set(explored.map(n=>n.cluster)).size+' 个领域的 '+explored.length+' 个概念。想只看自己讲过的内容？点下方状态按钮，再选领域看原话。':'先看看你感兴趣的领域。回到对话里说“我想探索……”就可以开始。此页只供浏览。';
+$('filter').add(new Option('全部证据',''));
+for(const [k,label] of Object.entries(data.labels)){
+ $('filter').add(new Option(label,k));
+ const b=btn(label+' '+(data.counts[k]||0),()=>{$('filter').value=k;area='';draw()});b.prepend(dot({status:k}));$('counts').append(b)
+}
+function jump(n){$('search').value='';$('filter').value='';area=n.cluster;selected=n.id;draw();$('detail').focus()}
+function link(n){const b=btn(n.name,()=>jump(n),'link');b.prepend(dot(n));return b}
+function highlighted(tag,value,pattern){
+ const block=el(tag);
+ if(!pattern){block.textContent=value;return block}
+ value.split(pattern).forEach((part,i)=>block.append(i%2?el('mark',part):part));
+ return block
+}
+function patternFor(query){
+ return query?new RegExp('('+query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','iu'):null
+}
+function show(n){
+ const pane=$('detail');pane.replaceChildren();
+ if(!n){pane.append(el('p','没有符合条件的概念。选回全部状态或换个关键词。'));return}
+ selected=n.id;
+ const tag=el('small',data.areas[n.cluster]+' · '+data.labels[n.status]);tag.prepend(dot(n));
+ pane.append(tag,el('h2',n.name),el('small',n.aliases.join(' · ')));
+ if(!n.evidence.length)pane.append(el('p','还没有你的原话支持判断。可以从一个你熟悉的例子开始。'));
+ const pattern=patternFor($('search').value.trim());
+ if(n.evidence.length>1){
+  pane.append(el('h3','回看 '+n.evidence.length+' 条记录'),el('small','仅列当前有效记录，按写入顺序排列。更正会写入新记录，先后不代表能力变化。'));
+ }
+ for(const [i,e] of n.evidence.entries()){
+  const heading=el('b',(n.evidence.length>1?(i+1)+' / ':'')+(e.source ? e.source+' · ' : '')+data.kinds[e.kind]+' · '+data.stages[e.stage||'unspecified']+' · '+e.scene);
+  heading.tabIndex=-1;
+  heading.dataset.entry=i;
+  pane.append(el('hr'),heading,el('p','当时的问题　'+e.prompt,'muted'),highlighted('blockquote',e.quote,pattern));
+  const branches=Array.isArray(e.branches)?e.branches.filter(b=>b&&typeof b==='object'&&typeof b.span==='string'&&b.span.trim()):[];
+  if(branches.length){
+   pane.append(el('small','独立理由分别保留'));
+   const list=el('ul',null,'reason-branches');
+   for(const branch of branches){
+    const item=el('li');
+    if(typeof branch.move==='string'&&branch.move.trim())item.append(el('b',branch.move+'　'));
+    item.append(highlighted('blockquote',branch.span,pattern));
+    list.append(item);
+   }
+   pane.append(list);
+  }else pane.append(el('small','判断依据'),highlighted('p',e.why,pattern));
+  if(e.kind==='limit')pane.append(el('p','另一种可能　'+e.alternative),el('p','怎样分清　'+e.probe));
+  pane.append(el('small','原话编号　'+e.ref))
+ }
+ for(const [label,list] of [['前置知识',n.requires.map(id=>byId.get(id))],['可以接到',nodes.filter(x=>x.requires.includes(n.id))]]){
+  if(list.length)pane.append(el('hr'),el('p',label,'muted'),...list.map(link))
+ }
+}
+function draw(){
+ const q=$('search').value.trim(), f=$('filter').value, pattern=patternFor(q);
+ const results=$('matches');
+ results.replaceChildren();
+ const match=nodes.filter(n=>{
+  if(f&&n.status!==f)return false;
+  if(!pattern)return true;
+  let found=false;
+  n.evidence.forEach((e,i)=>{
+   const quote=pattern.test(e.quote), reason=pattern.test(e.why);
+   if(!quote&&!reason)return;
+   found=true;
+   if(area&&area!==n.cluster)return;
+   const card=el('article');
+   card.append(btn(n.name+' · '+e.scene+' ↘',()=>{
+    selected=n.id; draw();
+    $('detail').querySelector('[data-entry="'+i+'"]').focus();
+   }),el('small','　'+data.kinds[e.kind]));
+   if(quote)card.append(el('p','你的原话','muted'),highlighted('blockquote',e.quote,pattern));
+   if(reason)card.append(el('p','判断依据','muted'),highlighted('p',e.why,pattern));
+   results.append(card)
+  });
+  return found||[n.id,n.name,data.areas[n.cluster],...n.aliases].some(v=>pattern.test(v))
+ });
+ if(q)results.prepend(el('p','当前范围命中 '+results.childElementCount+' 条证据 · '+match.filter(n=>!area||area===n.cluster).length+' 个概念。提问内容不参与搜索。','muted'));
+ $('areas').replaceChildren();
+ for(const [k,label] of Object.entries(data.areas)){
+  const all=nodes.filter(n=>n.cluster===k), hits=match.filter(n=>n.cluster===k);
+  const b=btn('',()=>{area=area===k?'':k;selected='';draw();$('browse').scrollIntoView()},area===k?'on':'');
+  const matrix=el('div',null,'matrix');
+  for(const n of all){const d=dot(n);d.title=n.name+' · '+data.labels[n.status];if(!hits.includes(n))d.style.opacity='.2';matrix.append(d)}
+  b.append(el('b',label),el('div',(q||f)?hits.length+' 项匹配':'已涉及 '+all.filter(n=>n.evidence.length).length+' / '+all.length,'muted'),matrix);
+  b.setAttribute('aria-pressed',String(area===k));$('areas').append(b)
+ }
+ const list=match.filter(n=>!area||area===n.cluster).sort((a,b)=>Number(!!b.evidence.length)-Number(!!a.evidence.length));
+ $('group').textContent=(data.areas[area]||'全部领域')+' · '+list.length;
+ $('index').replaceChildren();show(list.find(n=>n.id===selected)||list[0]);
+ for(const n of list){const b=btn(n.name,()=>{show(n);for(const t of $('index').children)t.classList.toggle('on',t===b);$('detail').focus()},selected===n.id?'on':'');b.prepend(dot(n));b.title=data.labels[n.status];$('index').append(b)}
+}
+for(const s of data.insights){
+ const pair=el('div',null,'pair'), left=el('article',null,'dark'), right=el('article');
+ left.append(el('small','B　/　你在用的思路 · 待你核对'),el('p',s.model),el('p',s.boundary));
+ for(const n of nodes)for(const e of n.evidence.filter(e=>s.refs.includes(e.ref)))left.append(link(n),el('p','“'+e.quote+'”'));
+ right.append(el('small','C　/　下一步建议'),el('h2',s.next),el('p',s.reason),el('p',s.test),link(byId.get(s.focus)));
+ pair.append(left,right);$('insights').append(pair)
+}
+const independent=nodes.flatMap(n=>n.evidence.filter(e=>e.independent).map(e=>({n,e})));
+function evidenceBox({n,e}){
+ const box=el('article');
+ box.append(el('small',e.scene+' · '+data.kinds[e.kind]),el('h3',n.name),el('p',e.prompt,'muted'),el('blockquote',e.quote),el('p',e.why),link(n),el('small','原话 '+e.ref));
+ return box
+}
+const connections=$('connections');
+for(const item of data.connections){
+ const row=el('div',null,'pair'), note=el('article',null,'bridge');
+ for(const a of item.anchors)row.append(evidenceBox(independent.find(v=>v.n.id===a.node&&v.e.ref===a.ref)));
+ note.append(el('small','本人记录的联系 · '+item.id),el('h3',item.relation),el('p','适用边界　'+item.boundary));
+ connections.append(row,note)
+}
+if(new Set(independent.map(x=>x.e.scene)).size>1){
+ const panel=el('details',null,'compare'), intro=el('summary','挑两条原话，对照当时的想法');
+ const selectors=el('div',null,'pair'), row=el('div',null,'pair');
+ const pick=['第一条原话','另一情境的原话'].map(s=>{
+  const sel=el('select');sel.setAttribute('aria-label',s);selectors.append(sel);return sel
+ });
+ const option=({n,e},i)=>new Option(n.name+' · '+e.quote.slice(0,32)+(e.quote.length>32?'…':''),i);
+ independent.forEach((v,i)=>pick[0].add(option(v,i)));
+ function compare(){
+  row.replaceChildren(...pick.map(s=>evidenceBox(independent[Number(s.value)])))
+ }
+ function alternatives(){
+  const first=independent[Number(pick[0].value)];
+  pick[1].replaceChildren();
+  const score=n=>n.id===first.n.id?2:(n.requires.includes(first.n.id)||first.n.requires.includes(n.id)?1:0);
+  independent.map((v,i)=>({v,i})).filter(x=>x.v.e.scene!==first.e.scene)
+   .sort((x,y)=>score(y.v.n)-score(x.v.n)).forEach(({v,i})=>pick[1].add(option(v,i)));
+  compare()
+ }
+ pick[0].onchange=alternatives;pick[1].onchange=compare;alternatives();
+ panel.append(intro,el('p','只列独立依据。先显示同概念或有前置关系的选项。两个对话编号不同，不能证明问题不同。','muted'),selectors,row,
+  el('p','哪一步理由可以沿用？哪一个条件变了，原来的办法就不够了？'),
+  el('small','此页只在浏览器里比较。要保存自己的联系，在本地运行 python explore.py --connect 并指定相同档案。'));
+ connections.append(panel)
+}
+if(!data.insights.length&&!data.connections.length)$('insights').append(el('p',data.turns?'暂时没有最新的跨概念归纳。可让宿主结合原话梳理一条联系和下一步。':'有了具体判断和理由，这里会呈现你的思路、仍待验证的边界和学习建议。','muted'));
+$('search').oninput=$('filter').onchange=()=>{area='';selected='';draw()};
+$('reset').onclick=()=>{$('search').value=$('filter').value=area=selected='';draw()};
+draw();
+</script></html>
